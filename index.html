@@ -1,0 +1,234 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-i18n="meta.title">La monetización analítica de la facturación electrónica obligatoria en Colombia · Cuadernos de Investigación Sectorial</title>
+<meta name="description" content="Investigación de mercado y de sector: si los datos de la factura electrónica de la DIAN pueden sostener un negocio de analítica de gestión, quién compite por esa oportunidad y qué la limita." data-i18n-attr="content:meta.desc">
+<meta name="author" content="Juan David Cano">
+<meta property="og:type" content="article"><meta property="og:title" content="La monetización analítica de la facturación electrónica obligatoria en Colombia · Cuadernos de Investigación Sectorial" data-i18n-attr="content:meta.title">
+<meta property="og:description" content="Investigación de mercado y de sector: si los datos de la factura electrónica de la DIAN pueden sostener un negocio de analítica de gestión, quién compite por esa oportunidad y qué la limita." data-i18n-attr="content:meta.desc">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#7C859A;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --mono:'JetBrains Mono',monospace; --sans:'Manrope',sans-serif;
+  --r-lg:20px; --r-pill:999px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.18;z-index:0;pointer-events:none}
+.b1{width:520px;height:520px;background:var(--grad-a);top:-160px;left:-120px}.b2{width:480px;height:480px;background:var(--grad-b);top:40%;right:-160px}
+#halo{position:fixed;width:840px;height:840px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--grad-a) 6%,transparent) 0,transparent 420px);opacity:0;transition:opacity .45s}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0;z-index:60}
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.nv{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.lg{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:800 13px var(--sans);color:#fff;position:relative;flex:none;text-decoration:none}
+.lg::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed var(--grad-a);animation:orb 5.5s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+.nv b{font-weight:800;font-size:14px}.nv .sp{flex:1}
+.nv a.lk{color:var(--text-dim);text-decoration:none;font-size:13px;font-weight:600}.nv a.lk:hover{color:var(--text)}
+.lang-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-pill);overflow:hidden}
+.lang-toggle button{all:unset;cursor:pointer;padding:6px 11px;font:600 12px var(--mono);color:var(--text-dim)}
+.lang-toggle button.active{background:var(--grad);color:#fff}
+.btn{border:1px solid var(--line-strong);background:var(--panel);color:var(--text);border-radius:var(--r-pill);padding:7px 14px;font:600 13px var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{box-shadow:var(--shadow-hover)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff}
+.btn.lgx{padding:11px 20px;font-size:14px}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:72px 0 30px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}
+h1{font-size:40px;line-height:1.12;font-weight:800;margin:14px 0 14px;letter-spacing:-.01em;max-width:960px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--text-dim);max-width:820px;margin:0}
+.by{margin:18px 0 0;font-size:14px;color:var(--text-dim)}.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-pill);padding:5px 12px;font:600 12px var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section{padding:40px 0 6px;scroll-margin-top:70px}
+.sh2{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;position:sticky;top:70px;z-index:5;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-radius:14px;box-shadow:var(--shadow);padding:12px 18px}
+.sh2 .n{font:700 13px var(--mono);color:var(--gold)}
+.sh2 h2{margin:0;font-size:20px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-4{grid-column:span 4}.c-6{grid-column:span 6}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px 26px;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-a) 8%,transparent),transparent 70%);opacity:0;transition:opacity .45s;pointer-events:none}
+.panel:hover::before{opacity:1}
+.panel.au{border-top:3px solid var(--gold)}
+.panel h3{margin:0 0 8px;font-size:15.5px;font-weight:700}
+.panel p,.panel li{color:var(--text-dim);font-size:14.5px;margin:0}
+.panel ul{margin:0;padding-left:18px}.panel li+li{margin-top:8px}
+.panel p+p{margin-top:12px}
+.rot{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);display:block;margin-bottom:10px}
+.ficha{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px}
+.ficha dt{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);padding-top:2px}
+.ficha dd{margin:0;color:var(--text)}
+.tg{display:inline-block;align-self:flex-start;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r-pill);padding:3px 10px;margin-bottom:12px;border:1px solid var(--line-strong);color:var(--text-dim)}
+.tg.h{border-color:color-mix(in srgb,var(--mint) 55%,transparent);color:var(--mint)}
+.tg.i{border-color:color-mix(in srgb,var(--grad-a) 55%,transparent);color:var(--grad-a)}
+.tg.e{border-color:color-mix(in srgb,var(--red) 60%,transparent);color:var(--red)}
+.hz .num{font:700 13px var(--mono);color:var(--gold);margin-bottom:6px}
+.tw{overflow-x:auto;margin-top:14px}
+table.vg{width:100%;border-collapse:collapse;font-size:14px}
+table.vg th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-strong)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);color:var(--text-dim);vertical-align:top}
+table.vg td:first-child{width:150px}
+table.vg tr:last-child td{border-bottom:none}
+.vnote{font-size:13px;color:var(--text-faint);margin-top:14px}
+.cta-box{align-items:flex-start}
+.cta-box .btn{margin-top:auto}
+.cta-box p{margin-bottom:18px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--text-faint);font-size:13px}
+footer a{color:var(--grad-a);font-weight:700;text-decoration:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){h1{font-size:30px}.c-4,.c-6,.c-8{grid-column:span 12}.nv a.lk{display:none}.nv{gap:10px;padding:10px 16px}.nv b{font-size:13px}main{padding:0 16px 60px}.hero{padding:44px 0 20px}.sh2{top:62px}table.vg td:first-child{width:auto}}
+@media (max-width:520px){.nv b{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}#halo{display:none}}
+</style></head>
+<body class="theme-dark">
+<div id="prog"></div><canvas id="bg" aria-hidden="true"></canvas><div class="blob b1"></div><div class="blob b2"></div><div id="halo" aria-hidden="true"></div>
+<nav><div class="nv"><a class="lg" href="https://jdc-portafolio.vercel.app" aria-label="Portafolio de Juan David Cano" data-i18n-attr="aria-label:nav.home">JD</a>
+<b data-i18n="nav.serie">Cuadernos de Investigación Sectorial</b>
+<span class="sp"></span>
+<a class="lk" data-i18n="nav.res" href="#resumen">Resumen</a>
+<a class="lk" data-i18n="nav.hal" href="#hallazgos">Hallazgos</a>
+<a class="lk" data-i18n="nav.met" href="#metodo">Método</a>
+<a class="lk" data-i18n="nav.vig" href="#vigencia">Vigencia</a>
+<a class="lk" data-i18n="nav.inf" href="#informe">Informe</a>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.idioma"><button data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button data-lang="en" lang="en" aria-pressed="false">EN</button></div>
+<button class="btn" data-i18n="nav.tema" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-i18n-attr="aria-label:nav.tema.aria">◐ Tema</button>
+</div></nav><main>
+<header class="hero">
+<span class="eyebrow" data-i18n="hero.eyebrow">Documento de trabajo N.º 01 · Investigación de mercado y de sector</span>
+<h1 data-i18n-html="hero.h1">La monetización analítica de la <em>facturación electrónica obligatoria</em> en Colombia</h1>
+<p class="lead" data-i18n="hero.lead">¿Pueden los datos de la factura electrónica que administra la DIAN convertirse en un negocio de analítica de gestión? El informe dimensiona el dato, mapea quién compite por esa capa y señala qué limita la oportunidad.</p>
+<p class="by"><span data-i18n="hero.by">Autor:</span> <b>Juan David Cano</b></p>
+<div class="chips">
+<span class="chip" data-i18n="chip.0">Corte de información: agosto de 2026</span>
+<span class="chip" data-i18n="chip.1">Colombia</span>
+<span class="chip" data-i18n="chip.2">Investigación de escritorio</span>
+<span class="chip" data-i18n="chip.3">Fuentes públicas</span>
+<span class="chip" data-i18n="chip.4">Informe en español</span>
+</div><div class="ctas">
+<a class="btn pri lgx" data-i18n="cta.pdf" href="informe-01-facturacion-electronica.pdf" download>↓ Descargar informe (PDF, español)</a>
+<a class="btn lgx" data-i18n="cta.hal" href="#hallazgos">Ver hallazgos</a>
+</div></header>
+<section id="resumen"><div class="sh2"><span class="n">01 —</span><h2 data-i18n="s1.t">Resumen</h2></div>
+<div class="grid"><article class="panel c-8 rv"><span class="rot" data-i18n="res.rot">Resumen</span>
+<p data-i18n="res.p0">La obligación de emitir factura electrónica, documento equivalente, documento soporte y nómina electrónica creó en Colombia un repositorio nacional de documentos XML estructurados, validados por la DIAN y con detalle por línea.</p>
+<p data-i18n="res.p1">El informe concluye que existe una oportunidad real de convertir ese dato de cumplimiento en inteligencia de gestión —rentabilidad por producto, cliente y canal, fuga de clientes, erosión de precio, ciclos de caja—, pero que la categoría está más ocupada de lo que parece: proveedores de emisión, software contable y entrantes con capital de riesgo ya se mueven hacia esa capa.</p>
+<p data-i18n="res.p2">El cuello de botella técnico es homologar descripciones de productos escritas en texto libre. Y la evidencia internacional indica que, sobre mandatos fiscales equivalentes, el modelo que escaló no fue la suscripción de analítica, sino el crédito y el factoraje.</p>
+</article><aside class="panel au c-4 rv"><span class="rot" data-i18n="fi.rot">Ficha técnica</span><dl class="ficha">
+<dt data-i18n="fi.k0">Documento</dt><dd data-i18n="fi.v0">Documento de trabajo N.º 01</dd>
+<dt data-i18n="fi.k1">Corte</dt><dd data-i18n="fi.v1">Agosto de 2026</dd>
+<dt data-i18n="fi.k2">Ámbito</dt><dd data-i18n="fi.v2">Colombia</dd>
+<dt data-i18n="fi.k3">Naturaleza</dt><dd data-i18n="fi.v3">Investigación de escritorio con fuentes públicas</dd>
+<dt data-i18n="fi.k4">Extensión</dt><dd data-i18n="fi.v4">10 páginas</dd>
+<dt data-i18n="fi.k5">Idioma</dt><dd data-i18n="fi.v5">Español, con resumen en inglés</dd>
+<dt data-i18n="fi.k6">JEL</dt><dd data-i18n="fi.v6">M15 · M41 · L86 · H25 · O33</dd>
+<dt data-i18n="fi.k7">Temas</dt><dd data-i18n="fi.v7">Factura electrónica · analítica de negocio · rentabilidad por cliente · cascada de precio · pymes</dd>
+</dl></aside></div></section>
+<section id="hallazgos"><div class="sh2"><span class="n">02 —</span><h2 data-i18n="s2.t">Hallazgos clave</h2></div>
+<div class="grid">
+<article class="panel hz c-4 rv"><span class="num">01</span>
+<span class="tg h" data-i18n="tg.h">Hecho verificado</span>
+<h3 data-i18n="hz.t0">El dato existe y es masivo</h3><p data-i18n="hz.d0">La DIAN recibe más de 32 millones de documentos electrónicos al día, en el estándar UBL 2.1 y con detalle por línea.</p></article>
+<article class="panel hz c-4 rv"><span class="num">02</span>
+<span class="tg h" data-i18n="tg.h">Hecho verificado</span>
+<h3 data-i18n="hz.t1">Precio, cantidad y valor son obligatorios</h3><p data-i18n="hz.d1">Por eso el análisis de precio, de concentración de clientes y de ciclos de caja es viable con el dato tal como viene.</p></article>
+<article class="panel hz c-4 rv"><span class="num">03</span>
+<span class="tg h" data-i18n="tg.h">Hecho verificado</span>
+<h3 data-i18n="hz.t2">Dos límites estructurales</h3><p data-i18n="hz.d2">El documento equivalente POS no identifica al comprador y la factura no trae el costo unitario del vendedor: la rentabilidad por cliente en el comercio minorista y el margen real por producto quedan condicionados.</p></article>
+<article class="panel hz c-6 rv"><span class="num">04</span>
+<span class="tg i" data-i18n="tg.i">Inferencia</span>
+<h3 data-i18n="hz.t3">Una categoría ocupada y en convergencia</h3><p data-i18n="hz.d3">Software contable, proveedores de emisión y entrantes con inteligencia artificial se desplazan hacia la capa analítica. Un entrante externo llega en desventaja frente a quienes ya tienen el dato y la relación con el cliente.</p></article>
+<article class="panel hz c-6 rv"><span class="num">05</span>
+<span class="tg i" data-i18n="tg.i">Inferencia</span>
+<h3 data-i18n="hz.t4">Lo que escaló fue el crédito, no la analítica</h3><p data-i18n="hz.d4">En mercados con mandatos equivalentes, como México y Brasil, la analítica funcionó como gancho de adquisición y el ingreso vino del crédito y el factoraje sobre la factura.</p></article>
+</div>
+<p class="vnote" data-i18n="hz.nota">La etiqueta indica cómo clasifica el propio informe cada afirmación: hecho verificado en fuente primaria o inferencia del análisis.</p>
+</section>
+<section id="metodo"><div class="sh2"><span class="n">03 —</span><h2 data-i18n="s3.t">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-12 rv"><ul>
+<li data-i18n="me.0">Investigación de escritorio con fuentes públicas: normativa y anexos técnicos de la DIAN, Confecámaras, DANE, Banco de la República, sitios web de las empresas citadas y prensa económica.</li>
+<li data-i18n="me.1">Cada afirmación relevante se clasifica como hecho verificado en fuente primaria, dato declarado por una parte interesada sin auditoría independiente o inferencia propia del análisis. Cuando un dato no se encontró, se declara como no encontrado en lugar de estimarlo.</li>
+<li data-i18n="me.2">Limitación principal: no hubo trabajo de campo con empresas ni inspección de archivos XML reales. Las conclusiones sobre la calidad del dato se derivan de la especificación técnica.</li>
+<li data-i18n="me.3">Las cifras de tracción de las empresas citadas provienen de declaraciones públicas de sus directivos y no han sido auditadas.</li>
+</ul></article></div></section>
+<section id="vigencia"><div class="sh2"><span class="n">04 —</span><h2 data-i18n="s4.t">Nota de vigencia y fe de erratas</h2></div>
+<div class="grid"><article class="panel c-12 rv">
+<p data-i18n="vg.intro">El informe tiene corte de información en agosto de 2026. En noviembre de 2026 se revisaron sus cifras y normas más sensibles al tiempo; esto es lo que cambió o debe corregirse. El PDF se publica sin modificar su contenido.</p>
+<div class="tw"><table class="vg"><thead><tr><th data-i18n="vg.h1" scope="col">Tipo</th><th data-i18n="vg.h2" scope="col">Detalle</th></tr></thead><tbody>
+<tr><td><span class="tg e" data-i18n="vg.e">Errata</span></td><td data-i18n="vg.r0">Alza del salario mínimo de 2026: el informe dice 22,7 %. La cifra correcta es 23 % ($1.750.905; Decreto 0159 de 2026).</td></tr>
+<tr><td><span class="tg" data-i18n="vg.a">Actualización</span></td><td data-i18n="vg.r1">Tasa de intervención del Banco de la República: 12,00 % en el informe; 12,25 % desde el 30 de septiembre de 2026.</td></tr>
+<tr><td><span class="tg" data-i18n="vg.a">Actualización</span></td><td data-i18n="vg.r2">Inflación anual: el informe usa la de junio de 2026 (6,14 %); en octubre de 2026 fue de 6,30 %.</td></tr>
+<tr><td><span class="tg" data-i18n="vg.a">Actualización</span></td><td data-i18n="vg.r3">Marco normativo: las resoluciones de factura electrónica quedaron compiladas en la Resolución Única DIAN 000227 de 2025. El anexo técnico 1.9 sigue vigente.</td></tr>
+<tr><td><span class="tg" data-i18n="vg.c">Aclaración</span></td><td data-i18n="vg.r4">La leyenda «documento de trabajo de circulación restringida» del PDF corresponde a la versión de trabajo. El documento se publica en noviembre de 2026.</td></tr>
+</tbody></table></div>
+<p class="vnote" data-i18n="vg.fuentes">Fuentes de la revisión: Decreto 0159 de 2026 (Ministerio del Trabajo), Banco de la República, DANE y doctrina DIAN de 2026. Revisado en noviembre de 2026.</p>
+</article></div></section>
+<section id="informe"><div class="sh2"><span class="n">05 —</span><h2 data-i18n="s5.t">Informe completo</h2></div>
+<div class="grid"><article class="panel au cta-box c-12 rv">
+<h3 data-i18n="inf.t">La monetización analítica de la facturación electrónica obligatoria en Colombia</h3>
+<p data-i18n="inf.p">Documento completo en español: marco normativo, dimensionamiento del mercado, cadena de valor y panorama competitivo, referentes internacionales, riesgos, escenarios y nota de incertidumbre técnica. Incluye resumen en inglés.</p>
+<a class="btn pri lgx" data-i18n="inf.btn" href="informe-01-facturacion-electronica.pdf" download>↓ Descargar PDF · español · 10 páginas · 56 KB</a>
+</article></div></section>
+</main>
+<footer>Juan David Cano · <span data-i18n="ft.serie">Cuadernos de Investigación Sectorial</span> · © 2026 · <span data-i18n="ft.der">Todos los derechos reservados</span> · <a href="https://jdc-portafolio.vercel.app" data-i18n="ft.volver">← Volver al portafolio</a></footer>
+<script>
+const I18N={"es": {"meta.title": "La monetización analítica de la facturación electrónica obligatoria en Colombia · Cuadernos de Investigación Sectorial", "meta.desc": "Investigación de mercado y de sector: si los datos de la factura electrónica de la DIAN pueden sostener un negocio de analítica de gestión, quién compite por esa oportunidad y qué la limita.", "nav.home": "Portafolio de Juan David Cano", "nav.serie": "Cuadernos de Investigación Sectorial", "nav.res": "Resumen", "nav.hal": "Hallazgos", "nav.met": "Método", "nav.vig": "Vigencia", "nav.inf": "Informe", "nav.idioma": "Idioma", "nav.tema.aria": "Cambiar tema claro u oscuro", "nav.tema": "◐ Tema", "hero.eyebrow": "Documento de trabajo N.º 01 · Investigación de mercado y de sector", "hero.h1": "La monetización analítica de la <em>facturación electrónica obligatoria</em> en Colombia", "hero.lead": "¿Pueden los datos de la factura electrónica que administra la DIAN convertirse en un negocio de analítica de gestión? El informe dimensiona el dato, mapea quién compite por esa capa y señala qué limita la oportunidad.", "hero.by": "Autor:", "chip.0": "Corte de información: agosto de 2026", "chip.1": "Colombia", "chip.2": "Investigación de escritorio", "chip.3": "Fuentes públicas", "chip.4": "Informe en español", "cta.pdf": "↓ Descargar informe (PDF, español)", "cta.hal": "Ver hallazgos", "s1.t": "Resumen", "res.rot": "Resumen", "res.p0": "La obligación de emitir factura electrónica, documento equivalente, documento soporte y nómina electrónica creó en Colombia un repositorio nacional de documentos XML estructurados, validados por la DIAN y con detalle por línea.", "res.p1": "El informe concluye que existe una oportunidad real de convertir ese dato de cumplimiento en inteligencia de gestión —rentabilidad por producto, cliente y canal, fuga de clientes, erosión de precio, ciclos de caja—, pero que la categoría está más ocupada de lo que parece: proveedores de emisión, software contable y entrantes con capital de riesgo ya se mueven hacia esa capa.", "res.p2": "El cuello de botella técnico es homologar descripciones de productos escritas en texto libre. Y la evidencia internacional indica que, sobre mandatos fiscales equivalentes, el modelo que escaló no fue la suscripción de analítica, sino el crédito y el factoraje.", "fi.rot": "Ficha técnica", "fi.k0": "Documento", "fi.v0": "Documento de trabajo N.º 01", "fi.k1": "Corte", "fi.v1": "Agosto de 2026", "fi.k2": "Ámbito", "fi.v2": "Colombia", "fi.k3": "Naturaleza", "fi.v3": "Investigación de escritorio con fuentes públicas", "fi.k4": "Extensión", "fi.v4": "10 páginas", "fi.k5": "Idioma", "fi.v5": "Español, con resumen en inglés", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Temas", "fi.v7": "Factura electrónica · analítica de negocio · rentabilidad por cliente · cascada de precio · pymes", "s2.t": "Hallazgos clave", "tg.h": "Hecho verificado", "tg.i": "Inferencia", "hz.t0": "El dato existe y es masivo", "hz.d0": "La DIAN recibe más de 32 millones de documentos electrónicos al día, en el estándar UBL 2.1 y con detalle por línea.", "hz.t1": "Precio, cantidad y valor son obligatorios", "hz.d1": "Por eso el análisis de precio, de concentración de clientes y de ciclos de caja es viable con el dato tal como viene.", "hz.t2": "Dos límites estructurales", "hz.d2": "El documento equivalente POS no identifica al comprador y la factura no trae el costo unitario del vendedor: la rentabilidad por cliente en el comercio minorista y el margen real por producto quedan condicionados.", "hz.t3": "Una categoría ocupada y en convergencia", "hz.d3": "Software contable, proveedores de emisión y entrantes con inteligencia artificial se desplazan hacia la capa analítica. Un entrante externo llega en desventaja frente a quienes ya tienen el dato y la relación con el cliente.", "hz.t4": "Lo que escaló fue el crédito, no la analítica", "hz.d4": "En mercados con mandatos equivalentes, como México y Brasil, la analítica funcionó como gancho de adquisición y el ingreso vino del crédito y el factoraje sobre la factura.", "hz.nota": "La etiqueta indica cómo clasifica el propio informe cada afirmación: hecho verificado en fuente primaria o inferencia del análisis.", "s3.t": "Cómo se hizo", "me.0": "Investigación de escritorio con fuentes públicas: normativa y anexos técnicos de la DIAN, Confecámaras, DANE, Banco de la República, sitios web de las empresas citadas y prensa económica.", "me.1": "Cada afirmación relevante se clasifica como hecho verificado en fuente primaria, dato declarado por una parte interesada sin auditoría independiente o inferencia propia del análisis. Cuando un dato no se encontró, se declara como no encontrado en lugar de estimarlo.", "me.2": "Limitación principal: no hubo trabajo de campo con empresas ni inspección de archivos XML reales. Las conclusiones sobre la calidad del dato se derivan de la especificación técnica.", "me.3": "Las cifras de tracción de las empresas citadas provienen de declaraciones públicas de sus directivos y no han sido auditadas.", "s4.t": "Nota de vigencia y fe de erratas", "vg.e": "Errata", "vg.a": "Actualización", "vg.c": "Aclaración", "vg.intro": "El informe tiene corte de información en agosto de 2026. En noviembre de 2026 se revisaron sus cifras y normas más sensibles al tiempo; esto es lo que cambió o debe corregirse. El PDF se publica sin modificar su contenido.", "vg.h1": "Tipo", "vg.h2": "Detalle", "vg.r0": "Alza del salario mínimo de 2026: el informe dice 22,7 %. La cifra correcta es 23 % ($1.750.905; Decreto 0159 de 2026).", "vg.r1": "Tasa de intervención del Banco de la República: 12,00 % en el informe; 12,25 % desde el 30 de septiembre de 2026.", "vg.r2": "Inflación anual: el informe usa la de junio de 2026 (6,14 %); en octubre de 2026 fue de 6,30 %.", "vg.r3": "Marco normativo: las resoluciones de factura electrónica quedaron compiladas en la Resolución Única DIAN 000227 de 2025. El anexo técnico 1.9 sigue vigente.", "vg.r4": "La leyenda «documento de trabajo de circulación restringida» del PDF corresponde a la versión de trabajo. El documento se publica en noviembre de 2026.", "vg.fuentes": "Fuentes de la revisión: Decreto 0159 de 2026 (Ministerio del Trabajo), Banco de la República, DANE y doctrina DIAN de 2026. Revisado en noviembre de 2026.", "s5.t": "Informe completo", "inf.t": "La monetización analítica de la facturación electrónica obligatoria en Colombia", "inf.p": "Documento completo en español: marco normativo, dimensionamiento del mercado, cadena de valor y panorama competitivo, referentes internacionales, riesgos, escenarios y nota de incertidumbre técnica. Incluye resumen en inglés.", "inf.btn": "↓ Descargar PDF · español · 10 páginas · 56 KB", "ft.serie": "Cuadernos de Investigación Sectorial", "ft.der": "Todos los derechos reservados", "ft.volver": "← Volver al portafolio"}, "en": {"meta.title": "Business analytics on Colombia's mandatory electronic invoicing data · Sector Research Papers", "meta.desc": "Market and sector study: whether Colombia's e-invoicing data can support a business-analytics business, who is competing for that opportunity and what limits it.", "nav.home": "Juan David Cano's portfolio", "nav.serie": "Sector Research Papers", "nav.res": "Summary", "nav.hal": "Findings", "nav.met": "Method", "nav.vig": "Updates", "nav.inf": "Report", "nav.idioma": "Language", "nav.tema.aria": "Switch light or dark theme", "nav.tema": "◐ Theme", "hero.eyebrow": "Working paper No. 01 · Market and sector study", "hero.h1": "Business analytics on Colombia's <em>mandatory electronic invoicing</em> data", "hero.lead": "Can the e-invoicing data managed by Colombia's tax authority (DIAN) become a business-analytics business? The study sizes the data, maps who is competing for that layer and identifies what limits the opportunity.", "hero.by": "Author:", "chip.0": "Information cut-off: August 2026", "chip.1": "Colombia", "chip.2": "Desk research", "chip.3": "Public sources", "chip.4": "Report in Spanish", "cta.pdf": "↓ Download report (PDF, Spanish)", "cta.hal": "See findings", "s1.t": "Summary", "res.rot": "Summary", "res.p0": "Colombia's requirement to issue electronic invoices, equivalent documents, supporting documents and electronic payroll has created a national repository of structured XML documents, pre-validated by the tax authority (DIAN) and itemized line by line.", "res.p1": "The study finds a genuine opportunity to turn this compliance data into management intelligence (profitability by product, customer and channel, customer churn, price erosion, cash cycles), but the category is more crowded than it looks: e-invoicing providers, accounting software vendors and venture-backed entrants are already moving into that layer.", "res.p2": "The key technical bottleneck is harmonizing free-text product descriptions. And international evidence shows that, under comparable tax mandates, the model that scaled was not analytics subscriptions but credit and factoring.", "fi.rot": "Fact sheet", "fi.k0": "Paper", "fi.v0": "Working paper No. 01", "fi.k1": "Cut-off", "fi.v1": "August 2026", "fi.k2": "Scope", "fi.v2": "Colombia", "fi.k3": "Type", "fi.v3": "Desk research based on public sources", "fi.k4": "Length", "fi.v4": "10 pages", "fi.k5": "Language", "fi.v5": "Spanish, with an English abstract", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Topics", "fi.v7": "E-invoicing · business analytics · customer profitability · price waterfall · SMEs", "s2.t": "Key findings", "tg.h": "Verified fact", "tg.i": "Inference", "hz.t0": "The data exists at scale", "hz.d0": "DIAN receives more than 32 million electronic documents a day, in the UBL 2.1 standard and itemized line by line.", "hz.t1": "Price, quantity and value are mandatory", "hz.d1": "That makes price, customer-concentration and cash-cycle analysis feasible with the data as it comes.", "hz.t2": "Two structural limits", "hz.d2": "The POS equivalent document does not identify the buyer and invoices do not carry the seller's unit cost, so customer profitability in retail and true product margin are constrained.", "hz.t3": "A crowded, converging category", "hz.d3": "Accounting software, e-invoicing providers and AI-driven entrants are moving into the analytics layer. An outside entrant starts at a disadvantage against players that already hold the data and the customer relationship.", "hz.t4": "Credit, not analytics, is what scaled", "hz.d4": "In markets with equivalent mandates, such as Mexico and Brazil, analytics worked as an acquisition hook and revenue came from invoice-based lending and factoring.", "hz.nota": "Each label reflects how the report itself classifies the statement: a fact verified in a primary source, or an inference from the analysis.", "s3.t": "How it was done", "me.0": "Desk research based on public sources: DIAN regulations and technical annexes, Confecámaras, DANE (national statistics office), Banco de la República (central bank), the websites of the companies cited and business press.", "me.1": "Every relevant statement is classified as a fact verified in a primary source, a figure reported by an interested party without independent audit, or an inference from the analysis. When a figure could not be found, it is reported as not found rather than estimated.", "me.2": "Main limitation: there was no fieldwork with companies and no inspection of real XML files. Conclusions about data quality are derived from the technical specification.", "me.3": "Traction figures for the companies cited come from their executives' public statements and have not been audited.", "s4.t": "Update note and errata", "vg.e": "Erratum", "vg.a": "Update", "vg.c": "Clarification", "vg.intro": "The report's information cut-off is August 2026. Its most time-sensitive figures and regulations were reviewed in November 2026; this is what has changed or needs correcting. The PDF is published with its content unchanged.", "vg.h1": "Type", "vg.h2": "Detail", "vg.r0": "2026 minimum wage increase: the report states 22.7%. The correct figure is 23% (COP 1,750,905; Decree 0159 of 2026).", "vg.r1": "Central bank policy rate: 12.00% in the report; 12.25% since September 30, 2026.", "vg.r2": "Annual inflation: the report uses the June 2026 figure (6.14%); in October 2026 it was 6.30%.", "vg.r3": "Regulatory framework: the e-invoicing resolutions were consolidated into DIAN's Single Resolution 000227 of 2025. Technical annex 1.9 remains in force.", "vg.r4": "The PDF's “restricted-circulation working paper” notice belongs to the working version. The paper was published in November 2026.", "vg.fuentes": "Sources for this review: Decree 0159 of 2026 (Ministry of Labor), Banco de la República, DANE and 2026 DIAN rulings. Reviewed in November 2026.", "s5.t": "Full report", "inf.t": "Business analytics on Colombia's mandatory electronic invoicing data", "inf.p": "Full paper in Spanish: regulatory framework, market sizing, value chain and competitive landscape, international benchmarks, risks, scenarios and a technical uncertainty note. Includes an English abstract.", "inf.btn": "↓ Download PDF · Spanish · 10 pages · 56 KB", "ft.serie": "Sector Research Papers", "ft.der": "All rights reserved", "ft.volver": "← Back to portfolio"}};
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setLang(l){const D=I18N[l]||I18N.es;document.documentElement.lang=l;
+document.querySelectorAll('[data-i18n]').forEach(e=>{const v=D[e.dataset.i18n];if(v!=null)e.textContent=v});
+document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=D[e.dataset.i18nHtml];if(v!=null)e.innerHTML=v});
+document.querySelectorAll('[data-i18n-attr]').forEach(e=>e.dataset.i18nAttr.split(';').forEach(p=>{const[a,k]=p.split(':');if(D[k]!=null)e.setAttribute(a,D[k])}));
+document.querySelectorAll('#langToggle button').forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
+const L0=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q==='es'||q==='en'){store.set('jdc-lang',q);return q}const s=store.get('jdc-lang');if(s==='es'||s==='en')return s;
+return /^en\b/i.test(navigator.language||'')?'en':'es'})();
+setLang(L0);
+document.getElementById('langToggle').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;store.set('jdc-lang',b.dataset.lang);setLang(b.dataset.lang)});
+if(store.get('inv-tema')==='claro')document.body.classList.remove('theme-dark');
+document.getElementById('tema').onclick=()=>{const d=document.body.classList.toggle('theme-dark');store.set('inv-tema',d?'oscuro':'claro')};
+const pr=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=('IntersectionObserver' in window&&!red)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*70+'ms';io?io.observe(el):el.classList.add('in')});
+document.querySelectorAll('.panel').forEach(p=>p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+const halo=document.getElementById('halo');
+if(!red)addEventListener('pointermove',e=>{halo.style.opacity=1;halo.style.left=e.clientX+'px';halo.style.top=e.clientY+'px'},{passive:true});
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let P=[],W,H,M={x:-999,y:-999};
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY},{passive:true});
+function fr(){cx.clearRect(0,0,W,H);const c=getComputedStyle(document.body).getPropertyValue('--grad-a').trim()||'#8FA8FF';cx.fillStyle=c;cx.strokeStyle=c;
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dm=Math.hypot(p.x-M.x,p.y-M.y);cx.globalAlpha=dm<140?.6:.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+if(!red)requestAnimationFrame(fr)}fr();
+</script></body></html>
