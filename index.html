@@ -17,6 +17,9 @@
 /* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
 /* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
 /* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* v1.6 (2026-12-26, «Más propio»): letra más grande; el título de cada sección se queda fijo y se achica al bajar; una sola letra, Manrope.
+   Regla de color: el azul es para lo que se puede tocar; los demás colores, solo dentro de los gráficos y los estados. Ningún color cambió de valor.
+   Se fueron los degradados en textos y botones, el fondo de puntos, los brillos que siguen al cursor, la numeración, las flechas y las mayúsculas en letra de máquina. */
 /* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
 @font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
 @font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
@@ -46,13 +49,13 @@
   --scrim:rgba(5,9,18,.8);
   --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
   /* Escala de tipografía (únicos tamaños permitidos) */
-  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
-  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
-  --fs-h1:clamp(30px,3.6vw,40px);
+  --fs-label:13px; --fs-small:14px; --fs-ui:15px; --fs-body:16px;
+  --fs-lead:20px; --fs-h3:18px; --fs-h2:26px; --fs-display:32px;
+  --fs-h1:clamp(32px,3.6vw,44px);
   /* Radios (únicos permitidos, además de 50% para círculos) */
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
-  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+  --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
 }
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
@@ -72,24 +75,20 @@ body.theme-dark{
 
 /* --- Base --- */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-h) + 12px)}
 html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
-:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
-/* --- Fondo: difuminados + halo del cursor + partículas --- */
+/* --- Fondo: difuminados quietos --- */
 body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
   radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
   radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
   radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
   radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
-.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
 
 /* --- Barra superior --- */
 .topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
@@ -98,21 +97,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
   display:flex;align-items:center;gap:18px}
 .brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
-.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
-.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
-.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
-  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
-.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
-.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
-  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
-@keyframes jdcOrbit{to{transform:rotate(360deg)}}
-.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-name{font-size:var(--fs-ui);font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
 .nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
   border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
   text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
-.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-home:hover{border-color:var(--link);color:var(--link)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
@@ -120,15 +110,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
-.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--link)}
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
-.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+.lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
   border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
-.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
   font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--grad-a)}
+.theme-toggle:hover{border-color:var(--link)}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -139,33 +129,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
 .nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
 
-/* --- Contenedor y barra de sección fija ---
-   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
-   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
-   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+/* --- Contenedor y título de sección fijo ---
+   Arranca grande y sin caja. Al quedar arriba, jdc-nav.js le pone la clase «fija»: se achica y toma el mismo fondo de la barra superior.
+   El id de la sección va en su bloque (section o .section-block), nunca en el título: un enlace a un título fijo cae al final de la sección. */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
-.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
-  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
-.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
-  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
-  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
-.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
-  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
-  background:color-mix(in srgb,var(--ink) 55%,transparent);
-  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
-.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
-.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
-  position:relative;padding-left:13px}
-.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
-.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+.sec-head{position:sticky;top:var(--nav-h);z-index:150;min-height:var(--band-h);margin:0 calc(var(--gutter)*-1) 4px;padding:0 var(--gutter);display:flex;align-items:center}
+.sec-head::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 94%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);opacity:0;transition:opacity .18s}
+.sec-head.fija::after{opacity:1}
+.sec-title{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.25;letter-spacing:-.01em;transform-origin:0 50%;transition:transform .18s}
+.sec-head.fija .sec-title{transform:scale(.625)}
+.sec-intro{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim);margin:0 0 24px;max-width:720px;text-wrap:pretty}
 
 /* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
-  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+  background:var(--link);color:var(--panel);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.ext-ic{margin-left:3px;opacity:.75}
 
 /* --- Migas de pan --- */
 .crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
@@ -178,44 +158,41 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .crumbs a:hover{text-decoration:underline}
 .crumbs + header{padding-top:32px}
 
-/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+/* --- Presentación: etiqueta, título, entrada, datos y botones, en ese orden --- */
 .hero{padding:32px 0 30px}
-.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
-.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.eyebrow{display:block;margin:0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal}
+.lead{margin:0;max-width:760px;font-size:var(--fs-lead);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
 .by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
 .by b{color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+/* Datos de la pieza en un renglón, separados por un punto */
+/* Enlace dentro de un texto */
+.enl{color:var(--link);font-weight:600;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;margin-top:20px;font-size:var(--fs-ui);line-height:1.7;color:var(--text-dim)}
+.chip:not(:last-child)::after{content:"·";margin:0 8px;color:var(--text-faint)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-section,.section-block{padding:40px 0 6px}
+section,.section-block{padding:80px 0 6px;scroll-margin-top:-124px}
 
 /* --- Rejilla y tarjetas --- */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
 .c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
 .c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
-  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
-  transition:transform .18s ease,box-shadow .18s ease}
-.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
-/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
-.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
-  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
-.panel:hover::before{opacity:1}
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
 /* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
 .panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
 .panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
 .panel :where(ul,ol){margin:0;padding-left:18px}
 .panel :where(li + li){margin-top:8px}
 .panel :where(p + p,p + ul,ul + p){margin-top:12px}
-/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
-.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
-.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
-.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Título corto de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font-size:var(--fs-ui);font-weight:700;line-height:1.5;color:var(--text)}
+.vnote{margin:14px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--text-dim)}
+.nota{background:var(--panel-2)}
 /* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
 .estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
-  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+  font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
 .estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
 .estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
 .estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
@@ -231,7 +208,7 @@ section,.section-block{padding:40px 0 6px}
 /* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
 .tw{overflow-x:auto}
 table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
-table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--sans);color:var(--text-dim)}
 table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
 table.vg tr:last-child td{border-bottom:none}
 table.vg .num{text-align:right}
@@ -240,14 +217,13 @@ table.vg.densa td{padding:6px 10px}
 
 /* --- Capturas: galería, imagen con pie y ampliación --- */
 .gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
-.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
-.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:border-color .15s ease}
+.cap:hover{border-color:var(--link)}
 .cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .cap button:focus-visible{outline-offset:-3px}
 .cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
 .cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
 .cap figcaption b{display:block;font-weight:700;color:var(--text)}
-.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
 .ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
   background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ampliar.on{display:flex}
@@ -258,58 +234,50 @@ table.vg.densa td{padding:6px 10px}
   background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .modal-back.open{display:flex}
 .modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
-  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
 .modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
   background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
-.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-close:hover{color:var(--text);border-color:var(--link)}
 .modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
 .modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 body.modal-open{overflow:hidden}
 
-/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
-   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
-.case-card{padding:0;display:flex;flex-direction:column}
-.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): dibujo, tema, nombre, explicación y, al pie, el enlace y el origen de los datos.
+   Toda la tarjeta lleva al enlace. El texto se ve completo: nada se recorta. */
+.case-card{padding:0}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);overflow:hidden}
 .case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
-.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
-  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
-.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-.case-actions > *{white-space:nowrap}
-.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
-  color:var(--link);text-decoration:none}
-.case-link:hover{text-decoration:underline}
-.case-link-soon{color:var(--text-faint);cursor:default}
-.case-link-soon:hover{text-decoration:none}
-.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
-  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
-  transition:border-color .18s ease,color .18s ease}
-.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+.case-body{padding:20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.case-type{font-size:var(--fs-label);line-height:1.4;color:var(--text-dim)}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-ui);line-height:1.55;color:var(--text-dim);text-wrap:pretty}
+.case-actions{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.case-link{padding:8px 0;border:0;background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:var(--link);text-decoration:none;white-space:nowrap;cursor:pointer}
+.case-link::after{content:"";position:absolute;inset:0;z-index:3}
+.case-card:hover{border-color:var(--line-strong)}
+.case-card:hover .case-link:not(.aparte),.case-link.aparte:hover{text-decoration:underline;text-underline-offset:3px}
+/* Segunda acción, cuando la pieza además tiene un enlace */
+.case-link.aparte{position:relative;z-index:4;font-weight:600;color:var(--text-dim)}
+.case-link.aparte::after{content:none}
+.case-card .origen{margin-left:auto;font-size:var(--fs-label);color:var(--text-dim)}
 
 /* --- Pieza anterior y siguiente --- */
 .piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
 .piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
   background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
-.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav a:hover{border-color:var(--link)}
 .piece-nav .next{text-align:right;align-items:flex-end}
-.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav small{font-size:var(--fs-label);color:var(--text-dim)}
 .piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
 
 /* --- Botones: una sola medida --- */
-.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;min-height:44px;padding:9px 20px;border-radius:var(--r-pill);
   border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
-.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
-.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
-.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+  transition:border-color .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--link);color:var(--link)}
+.btn.primary{background:var(--link);border-color:transparent;color:var(--panel)}
+.btn.primary:hover{color:var(--panel);filter:brightness(1.07)}
 
 /* --- Pie --- */
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
@@ -324,30 +292,23 @@ body.modal-open{overflow:hidden}
 
 /* --- Página 404 --- */
 .e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
-.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 .num{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
 .e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .e404 p{margin:0;max-width:560px;color:var(--text-dim)}
 
-/* --- Aparición al hacer scroll --- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
-.reveal.visible{opacity:1;transform:none}
-
-/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila --- */
+@media (max-width:1240px){ .nav-home + .brand-block{display:none} }
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
 @media (max-width:1080px){
   .c-3{grid-column:span 6}
-  .nav-home + .brand-block .brand-name{display:none}
-  .nav-links{gap:14px}
   .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
-}
-
-/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
-@media (max-width:860px){
+  .nav-home + .brand-block{display:flex}
   .nav-burger{display:flex}
   .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
     background:var(--panel);box-shadow:var(--shadow);
     border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
   .nav-links.open{display:flex}
-  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line)}
   .nav-links a:last-child{border-bottom:none}
   .nav-links a.active{color:var(--link)}
   .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
@@ -355,40 +316,39 @@ body.modal-open{overflow:hidden}
 
 /* --- Celular --- */
 @media (max-width:760px){
-  :root{--gutter:16px}
+  :root{--gutter:16px;--band-h:52px;--fs-lead:18px;--fs-h2:22px;--fs-display:26px}
   .nav-right{gap:10px}
+  section,.section-block{padding-top:64px;scroll-margin-top:-108px}
+  .sec-head.fija .sec-title{transform:scale(.77)}
+  .panel{padding:20px}
+  .case-card{padding:0}
+  .btn{padding-inline:16px}
   .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
-  .sec-title{font-size:var(--fs-lead)}
   .gal{grid-template-columns:1fr}
   .topnav-inner{gap:12px}
   .foot-in{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:520px){
-  .brand-name{display:none}
+  .nav-home + .brand-block{display:none}
   .piece-nav{grid-template-columns:1fr}
   .piece-nav .next{text-align:left;align-items:flex-start}
 }
-@media (max-width:360px){ .nav-home + .brand-block{display:none} }
 
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .brand-mark .orbit{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
-  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
 /* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
 @media print{
-  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
-  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.btn,.ampliar,.modal-back,body::before,.sec-head::after{display:none!important}
   html,body{background:none!important}
   main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
-  .reveal{opacity:1!important;transform:none!important}
-  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
   .sec-head{position:static!important}
+  .sec-title{transform:none!important}
   h1,h2,h3,.sec-head{break-after:avoid}
   figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
   .tw,.gal{overflow:visible!important}
@@ -398,9 +358,8 @@ body.modal-open{overflow:hidden}
 /* ===== JDC-BASE v1 · FIN ===== */
 /* ===== Estilos propios de la página ===== */
 .ficha{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:var(--fs-ui)}
-.ficha dt{font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);padding-top:2px}
+.ficha dt{font-size:var(--fs-ui);color:var(--text-dim)}
 .ficha dd{font-size:var(--fs-ui);color:var(--text)}
-.hz .num{font:700 var(--fs-ui) var(--mono);color:var(--sec-text);margin-bottom:6px}
 .panel>.estado{margin-bottom:12px}
 .vig td:first-child{width:150px}
 .corta{font-size:var(--fs-lead);font-weight:600;line-height:1.5;color:var(--text)}
@@ -410,7 +369,7 @@ body.modal-open{overflow:hidden}
 .gb li{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0;padding:0;font-size:var(--fs-ui);color:var(--text-dim)}
 .gb li::before{display:none}
 .gb b{color:var(--text);font-variant-numeric:tabular-nums}
-.gb i{grid-column:1/3;height:10px;min-width:3px;width:var(--w);border-radius:0 var(--r-sm) var(--r-sm) 0;background:var(--gold)}
+.gb i{grid-column:1/3;height:10px;min-width:3px;width:var(--w);border-radius:0 var(--r-sm) var(--r-sm) 0;background:var(--grad-a)}
 .gb .ref i{background:var(--text-faint)}
 .gf .vnote{margin-top:auto;padding-top:16px}
 .gf .tw{margin-top:14px}
@@ -418,6 +377,16 @@ body.modal-open{overflow:hidden}
 .cta-box{align-items:flex-start}
 .cta-box .btn{margin-top:auto}
 .cta-box p{margin-bottom:18px}
+/* Portada: título a un lado y,al otro,un dibujo con los datos del informe */
+.hero-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:center}
+.graf-i{margin:0}
+.graf-i svg{display:block;width:100%;height:auto}
+.graf-i figcaption{color:var(--text-dim)}
+/* JDC-EXCEPCION: texto de los dibujos SVG (la geometría depende de este tamaño) */
+.graf-i svg text{font:600 var(--fs-label) var(--sans);fill:var(--text)}
+.graf-i svg text.g{font-weight:500;fill:var(--text-dim)}
+.graf-i.hilos svg text{font-size:var(--fs-body)}
+@media (max-width:980px){.hero-2{grid-template-columns:1fr;gap:28px}.graf-i{max-width:560px}}
 @media (max-width:900px){.vig td:first-child{width:auto}}
 </style></head>
 <body class="theme-dark">
@@ -431,11 +400,10 @@ if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
 d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </script>
 
-<div id="prog" class="scroll-progress"></div><canvas id="bg" class="particles-bg" aria-hidden="true"></canvas>
 <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-<nav class="topnav"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#investigacion"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a data-i18n="nav.res" href="#resumen">Resumen</a><a data-i18n="nav.hal" href="#hallazgos">Hallazgos</a><a data-i18n="nav.imp" href="#implicaciones">Implicaciones</a><a data-i18n="nav.met" href="#metodo">Método</a><a data-i18n="nav.fue" href="#fuentes">Fuentes</a><a data-i18n="nav.vig" href="#vigencia">Vigencia</a><a data-i18n="nav.inf" href="#informe">Informe</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.idioma"><button data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-i18n-attr="aria-label:nav.tema.aria">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav><main class="wrap" id="contenido" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)">
+<nav class="topnav"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#investigacion"><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a data-i18n="nav.res" href="#resumen">Resumen</a><a data-i18n="nav.hal" href="#hallazgos">Hallazgos</a><a data-i18n="nav.imp" href="#implicaciones">Implicaciones</a><a data-i18n="nav.met" href="#metodo">Método</a><a data-i18n="nav.fue" href="#fuentes">Fuentes</a><a data-i18n="nav.vig" href="#vigencia">Vigencia</a><a data-i18n="nav.inf" href="#informe">Informe</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.idioma"><button data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-i18n-attr="aria-label:nav.tema.aria">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav><main class="wrap" id="contenido" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)">
 <nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#investigacion" data-es="Investigación" data-en="Research">Investigación</a></li><li aria-current="page" data-es="Analítica sobre la factura electrónica" data-en="E-invoicing analytics">Analítica sobre la factura electrónica</li></ol></nav>
-<header class="hero">
+<header class="hero"><div class="hero-2"><div>
 <span class="eyebrow" data-i18n="hero.eyebrow">Documento de trabajo N.º 01 · Investigación de mercado y de sector</span>
 <h1 data-i18n-html="hero.h1">La monetización analítica de la <em>facturación electrónica obligatoria</em> en Colombia</h1>
 <p class="lead" data-i18n="hero.lead">¿Pueden los datos de la factura electrónica que administra la DIAN convertirse en un negocio de analítica de gestión? El informe dimensiona el dato, mapea quién compite por esa capa y señala qué limita la oportunidad.</p>
@@ -447,16 +415,16 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <span class="chip" data-i18n="chip.3">Fuentes públicas</span>
 <span class="chip" data-i18n="chip.4">Informe en español</span>
 </div><div class="ctas">
-<a class="btn primary" data-i18n="cta.pdf" href="informe-01-facturacion-electronica.pdf" download>↓ Descargar PDF · 56 KB</a>
+<a class="btn primary" data-i18n="cta.pdf" href="informe-01-facturacion-electronica.pdf" download>Descargar PDF (56 KB)</a>
 <a class="btn" data-i18n="cta.hal" href="#hallazgos">Ver hallazgos</a>
-</div></header>
-<section id="resumen"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">01 —</span><h2 class="sec-title" data-i18n="s1.t">Resumen</h2></div>
-<div class="grid"><article class="panel c-8 reveal"><span class="rot" data-i18n="res.rot">Respuesta corta</span>
+</div></div><figure class="cap graf-i puntos"><div aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><path d="M9 7.6h0M9 12.9h0M9 18.2h0M9 23.5h0M9 28.8h0M9 34.1h0M9 39.4h0M9 44.7h0M9 50h0M9 55.3h0M9 60.6h0M9 65.9h0M9 71.2h0M9 76.5h0M9 81.8h0M9 87.1h0M9 92.4h0M9 97.6h0M9 102.9h0M9 108.2h0M9 113.5h0M9 118.8h0M9 124.1h0M9 129.4h0M9 134.7h0M9 140h0M9 145.3h0M9 150.6h0M9 155.9h0M9 161.2h0M9 166.5h0M9 171.8h0M9 177.1h0M9 182.4h0M15.1 7.6h0M15.1 12.9h0M15.1 18.2h0M15.1 23.5h0M15.1 28.8h0M15.1 34.1h0M15.1 39.4h0M15.1 44.7h0M15.1 50h0M15.1 55.3h0M15.1 60.6h0M15.1 65.9h0M15.1 71.2h0M15.1 76.5h0M15.1 81.8h0M15.1 87.1h0M15.1 92.4h0M15.1 97.6h0M15.1 102.9h0M15.1 108.2h0M15.1 113.5h0M15.1 118.8h0M15.1 124.1h0M15.1 129.4h0M15.1 134.7h0M15.1 140h0M15.1 145.3h0M15.1 150.6h0M15.1 155.9h0M15.1 161.2h0M15.1 166.5h0M15.1 171.8h0M15.1 177.1h0M15.1 182.4h0M21.1 7.6h0M21.1 12.9h0M21.1 18.2h0M21.1 23.5h0M21.1 28.8h0M21.1 34.1h0M21.1 39.4h0M21.1 44.7h0M21.1 50h0M21.1 55.3h0M21.1 60.6h0M21.1 65.9h0M21.1 71.2h0M21.1 76.5h0M21.1 81.8h0M21.1 87.1h0M21.1 92.4h0M21.1 97.6h0M21.1 102.9h0M21.1 108.2h0M21.1 113.5h0M21.1 118.8h0M21.1 124.1h0M21.1 129.4h0M21.1 134.7h0M21.1 140h0M21.1 145.3h0M21.1 150.6h0M21.1 155.9h0M21.1 161.2h0M21.1 166.5h0M21.1 171.8h0M21.1 177.1h0M21.1 182.4h0M27.1 7.6h0M27.1 12.9h0M27.1 18.2h0M27.1 23.5h0M27.1 28.8h0M27.1 34.1h0M27.1 39.4h0M27.1 44.7h0M27.1 50h0M27.1 55.3h0M27.1 60.6h0M27.1 65.9h0M27.1 71.2h0M27.1 76.5h0M27.1 81.8h0M27.1 87.1h0M27.1 92.4h0M27.1 97.6h0M27.1 102.9h0M27.1 108.2h0M27.1 113.5h0M27.1 118.8h0M27.1 124.1h0M27.1 129.4h0M27.1 134.7h0M27.1 140h0M27.1 145.3h0M27.1 150.6h0M27.1 155.9h0M27.1 161.2h0M27.1 166.5h0M27.1 171.8h0M27.1 177.1h0M27.1 182.4h0M33.2 7.6h0M33.2 12.9h0M33.2 18.2h0M33.2 23.5h0M33.2 28.8h0M33.2 34.1h0M33.2 39.4h0M33.2 44.7h0M33.2 50h0M33.2 55.3h0M33.2 60.6h0M33.2 65.9h0M33.2 71.2h0M33.2 76.5h0M33.2 81.8h0M33.2 87.1h0M33.2 92.4h0M33.2 97.6h0M33.2 102.9h0M33.2 108.2h0M33.2 113.5h0M33.2 118.8h0M33.2 124.1h0M33.2 129.4h0M33.2 134.7h0M33.2 140h0M33.2 145.3h0M33.2 150.6h0M33.2 155.9h0M33.2 161.2h0M33.2 166.5h0M33.2 171.8h0M33.2 177.1h0M33.2 182.4h0M39.2 7.6h0M39.2 12.9h0M39.2 18.2h0M39.2 23.5h0M39.2 28.8h0M39.2 34.1h0M39.2 39.4h0M39.2 44.7h0M39.2 50h0M39.2 55.3h0M39.2 60.6h0M39.2 65.9h0M39.2 71.2h0M39.2 76.5h0M39.2 81.8h0M39.2 87.1h0M39.2 92.4h0M39.2 97.6h0M39.2 102.9h0M39.2 108.2h0M39.2 113.5h0M39.2 118.8h0M39.2 124.1h0M39.2 129.4h0M39.2 134.7h0M39.2 140h0M39.2 145.3h0M39.2 150.6h0M39.2 155.9h0M39.2 161.2h0M39.2 166.5h0M39.2 171.8h0M39.2 177.1h0M39.2 182.4h0M45.3 7.6h0M45.3 12.9h0M45.3 18.2h0M45.3 23.5h0M45.3 28.8h0M45.3 34.1h0M45.3 39.4h0M45.3 44.7h0M45.3 50h0M45.3 55.3h0M45.3 60.6h0M45.3 65.9h0M45.3 71.2h0M45.3 76.5h0M45.3 81.8h0M45.3 87.1h0M45.3 92.4h0M45.3 97.6h0M45.3 102.9h0M45.3 108.2h0M45.3 113.5h0M45.3 118.8h0M45.3 124.1h0M45.3 129.4h0M45.3 134.7h0M45.3 140h0M45.3 145.3h0M45.3 150.6h0M45.3 155.9h0M45.3 161.2h0M45.3 166.5h0M45.3 171.8h0M45.3 177.1h0M45.3 182.4h0M51.3 7.6h0M51.3 12.9h0M51.3 18.2h0M51.3 23.5h0M51.3 28.8h0M51.3 34.1h0M51.3 39.4h0M51.3 44.7h0M51.3 50h0M51.3 55.3h0M51.3 60.6h0M51.3 65.9h0M51.3 71.2h0M51.3 76.5h0M51.3 81.8h0M51.3 87.1h0M51.3 92.4h0M51.3 97.6h0M51.3 102.9h0M51.3 108.2h0M51.3 113.5h0M51.3 118.8h0M51.3 124.1h0M51.3 129.4h0M51.3 134.7h0M51.3 140h0M51.3 145.3h0M51.3 150.6h0M51.3 155.9h0M51.3 161.2h0M51.3 166.5h0M51.3 171.8h0M51.3 177.1h0M51.3 182.4h0M57.3 7.6h0M57.3 12.9h0M57.3 18.2h0M57.3 23.5h0M57.3 28.8h0M57.3 34.1h0M57.3 39.4h0M57.3 44.7h0M57.3 50h0M57.3 55.3h0M57.3 60.6h0M57.3 65.9h0M57.3 71.2h0M57.3 76.5h0M57.3 81.8h0M57.3 87.1h0M57.3 92.4h0M57.3 97.6h0M57.3 102.9h0M57.3 108.2h0M57.3 113.5h0M57.3 118.8h0M57.3 124.1h0M57.3 129.4h0M57.3 134.7h0M57.3 140h0M57.3 145.3h0M57.3 150.6h0M57.3 155.9h0M57.3 161.2h0M57.3 166.5h0M57.3 171.8h0M57.3 177.1h0M57.3 182.4h0M63.4 7.6h0M63.4 12.9h0M63.4 18.2h0M63.4 23.5h0M63.4 28.8h0M63.4 34.1h0M63.4 39.4h0M63.4 44.7h0M63.4 50h0M63.4 55.3h0M63.4 60.6h0M63.4 65.9h0M63.4 71.2h0M63.4 76.5h0M63.4 81.8h0M63.4 87.1h0M63.4 92.4h0M63.4 97.6h0M63.4 102.9h0M63.4 108.2h0M63.4 113.5h0M63.4 118.8h0M63.4 124.1h0M63.4 129.4h0M63.4 134.7h0M63.4 140h0M63.4 145.3h0M63.4 150.6h0M63.4 155.9h0M63.4 161.2h0M63.4 166.5h0M63.4 171.8h0M63.4 177.1h0M63.4 182.4h0M69.4 7.6h0M69.4 12.9h0M69.4 18.2h0M69.4 23.5h0M69.4 28.8h0M69.4 34.1h0M69.4 39.4h0M69.4 44.7h0M69.4 50h0M69.4 55.3h0M69.4 60.6h0M69.4 65.9h0M69.4 71.2h0M69.4 76.5h0M69.4 81.8h0M69.4 87.1h0M69.4 92.4h0M69.4 97.6h0M69.4 102.9h0M69.4 108.2h0M69.4 113.5h0M69.4 118.8h0M69.4 124.1h0M69.4 129.4h0M69.4 134.7h0M69.4 140h0M69.4 145.3h0M69.4 150.6h0M69.4 155.9h0M69.4 161.2h0M69.4 166.5h0M69.4 171.8h0M69.4 177.1h0M69.4 182.4h0M75.5 7.6h0M75.5 12.9h0M75.5 18.2h0M75.5 23.5h0M75.5 28.8h0M75.5 34.1h0M75.5 39.4h0M75.5 44.7h0M75.5 50h0M75.5 55.3h0M75.5 60.6h0M75.5 65.9h0M75.5 71.2h0M75.5 76.5h0M75.5 81.8h0M75.5 87.1h0M75.5 92.4h0M75.5 97.6h0M75.5 102.9h0M75.5 108.2h0M75.5 113.5h0M75.5 118.8h0M75.5 124.1h0M75.5 129.4h0M75.5 134.7h0M75.5 140h0M75.5 145.3h0M75.5 150.6h0M75.5 155.9h0M75.5 161.2h0M75.5 166.5h0M75.5 171.8h0M75.5 177.1h0M75.5 182.4h0M81.5 7.6h0M81.5 12.9h0M81.5 18.2h0M81.5 23.5h0M81.5 28.8h0M81.5 34.1h0M81.5 39.4h0M81.5 44.7h0M81.5 50h0M81.5 55.3h0M81.5 60.6h0M81.5 65.9h0M81.5 71.2h0M81.5 76.5h0M81.5 81.8h0M81.5 87.1h0M81.5 92.4h0M81.5 97.6h0M81.5 102.9h0M81.5 108.2h0M81.5 113.5h0M81.5 118.8h0M81.5 124.1h0M81.5 129.4h0M81.5 134.7h0M81.5 140h0M81.5 145.3h0M81.5 150.6h0M81.5 155.9h0M81.5 161.2h0M81.5 166.5h0M81.5 171.8h0M81.5 177.1h0M81.5 182.4h0M87.5 7.6h0M87.5 12.9h0M87.5 18.2h0M87.5 23.5h0M87.5 28.8h0M87.5 34.1h0M87.5 39.4h0M87.5 44.7h0M87.5 50h0M87.5 55.3h0M87.5 60.6h0M87.5 65.9h0M87.5 71.2h0M87.5 76.5h0M87.5 81.8h0M87.5 87.1h0M87.5 92.4h0M87.5 97.6h0M87.5 102.9h0M87.5 108.2h0M87.5 113.5h0M87.5 118.8h0M87.5 124.1h0M87.5 129.4h0M87.5 134.7h0M87.5 140h0M87.5 145.3h0M87.5 150.6h0M87.5 155.9h0M87.5 161.2h0M87.5 166.5h0M87.5 171.8h0M87.5 177.1h0M87.5 182.4h0M93.6 7.6h0M93.6 12.9h0M93.6 18.2h0M93.6 23.5h0M93.6 28.8h0M93.6 34.1h0M93.6 39.4h0M93.6 44.7h0M93.6 50h0M93.6 55.3h0M93.6 60.6h0M93.6 65.9h0M93.6 71.2h0M93.6 76.5h0M93.6 81.8h0M93.6 87.1h0M93.6 92.4h0M93.6 97.6h0M93.6 102.9h0M93.6 108.2h0M93.6 113.5h0M93.6 118.8h0M93.6 124.1h0M93.6 129.4h0M93.6 134.7h0M93.6 140h0M93.6 145.3h0M93.6 150.6h0M93.6 155.9h0M93.6 161.2h0M93.6 166.5h0M93.6 171.8h0M93.6 177.1h0M93.6 182.4h0M99.6 7.6h0M99.6 12.9h0M99.6 18.2h0M99.6 23.5h0M99.6 28.8h0M99.6 34.1h0M99.6 39.4h0M99.6 44.7h0M99.6 50h0M99.6 55.3h0M99.6 60.6h0M99.6 65.9h0M99.6 71.2h0M99.6 76.5h0M99.6 81.8h0M99.6 87.1h0M99.6 92.4h0M99.6 97.6h0M99.6 102.9h0M99.6 108.2h0M99.6 113.5h0M99.6 118.8h0M99.6 124.1h0M99.6 129.4h0M99.6 134.7h0M99.6 140h0M99.6 145.3h0M99.6 150.6h0M99.6 155.9h0M99.6 161.2h0M99.6 166.5h0M99.6 171.8h0M99.6 177.1h0M99.6 182.4h0M105.6 7.6h0M105.6 12.9h0M105.6 18.2h0M105.6 23.5h0M105.6 28.8h0M105.6 34.1h0M105.6 39.4h0M105.6 44.7h0M105.6 50h0M105.6 55.3h0M105.6 60.6h0M105.6 65.9h0M105.6 71.2h0M105.6 76.5h0M105.6 81.8h0M105.6 87.1h0M105.6 92.4h0M105.6 97.6h0M105.6 102.9h0M105.6 108.2h0M105.6 113.5h0M105.6 118.8h0M105.6 124.1h0M105.6 129.4h0M105.6 134.7h0M105.6 140h0M105.6 145.3h0M105.6 150.6h0M105.6 155.9h0M105.6 161.2h0M105.6 166.5h0M105.6 171.8h0M105.6 177.1h0M105.6 182.4h0M111.7 7.6h0M111.7 12.9h0M111.7 18.2h0M111.7 23.5h0M111.7 28.8h0M111.7 34.1h0M111.7 39.4h0M111.7 44.7h0M111.7 50h0M111.7 55.3h0M111.7 60.6h0M111.7 65.9h0M111.7 71.2h0M111.7 76.5h0M111.7 81.8h0M111.7 87.1h0M111.7 92.4h0M111.7 97.6h0M111.7 102.9h0M111.7 108.2h0M111.7 113.5h0M111.7 118.8h0M111.7 124.1h0M111.7 129.4h0M111.7 134.7h0M111.7 140h0M111.7 145.3h0M111.7 150.6h0M111.7 155.9h0M111.7 161.2h0M111.7 166.5h0M111.7 171.8h0M111.7 177.1h0M111.7 182.4h0M117.7 7.6h0M117.7 12.9h0M117.7 18.2h0M117.7 23.5h0M117.7 28.8h0M117.7 34.1h0M117.7 39.4h0M117.7 44.7h0M117.7 50h0M117.7 55.3h0M117.7 60.6h0M117.7 65.9h0M117.7 71.2h0M117.7 76.5h0M117.7 81.8h0M117.7 87.1h0M117.7 92.4h0M117.7 97.6h0M117.7 102.9h0M117.7 108.2h0M117.7 113.5h0M117.7 118.8h0M117.7 124.1h0M117.7 129.4h0M117.7 134.7h0M117.7 140h0M117.7 145.3h0M117.7 150.6h0M117.7 155.9h0M117.7 161.2h0M117.7 166.5h0M117.7 171.8h0M117.7 177.1h0M117.7 182.4h0M123.8 7.6h0M123.8 12.9h0M123.8 18.2h0M123.8 23.5h0M123.8 28.8h0M123.8 34.1h0M123.8 39.4h0M123.8 44.7h0M123.8 50h0M123.8 55.3h0M123.8 60.6h0M123.8 65.9h0M123.8 71.2h0M123.8 76.5h0M123.8 81.8h0M123.8 87.1h0M123.8 92.4h0M123.8 97.6h0M123.8 102.9h0M123.8 108.2h0M123.8 113.5h0M123.8 118.8h0M123.8 124.1h0M123.8 129.4h0M123.8 134.7h0M123.8 140h0M123.8 145.3h0M123.8 150.6h0M123.8 155.9h0M123.8 161.2h0M123.8 166.5h0M123.8 171.8h0M123.8 177.1h0M123.8 182.4h0M129.8 7.6h0M129.8 12.9h0M129.8 18.2h0M129.8 23.5h0M129.8 28.8h0M129.8 34.1h0M129.8 39.4h0M129.8 44.7h0M129.8 50h0M129.8 55.3h0M129.8 60.6h0M129.8 65.9h0M129.8 71.2h0M129.8 76.5h0M129.8 81.8h0M129.8 87.1h0M129.8 92.4h0M129.8 97.6h0M129.8 102.9h0M129.8 108.2h0M129.8 113.5h0M129.8 118.8h0M129.8 124.1h0M129.8 129.4h0M129.8 134.7h0M129.8 140h0M129.8 145.3h0M129.8 150.6h0M129.8 155.9h0M129.8 161.2h0M129.8 166.5h0M129.8 171.8h0M129.8 177.1h0M129.8 182.4h0M135.8 7.6h0M135.8 12.9h0M135.8 18.2h0M135.8 23.5h0M135.8 28.8h0M135.8 34.1h0M135.8 39.4h0M135.8 44.7h0M135.8 50h0M135.8 55.3h0M135.8 60.6h0M135.8 65.9h0M135.8 71.2h0M135.8 76.5h0M135.8 81.8h0M135.8 87.1h0M135.8 92.4h0M135.8 97.6h0M135.8 102.9h0M135.8 108.2h0M135.8 113.5h0M135.8 118.8h0M135.8 124.1h0M135.8 129.4h0M135.8 134.7h0M135.8 140h0M135.8 145.3h0M135.8 150.6h0M135.8 155.9h0M135.8 161.2h0M135.8 166.5h0M135.8 171.8h0M135.8 177.1h0M135.8 182.4h0M141.9 7.6h0M141.9 12.9h0M141.9 18.2h0M141.9 23.5h0M141.9 28.8h0M141.9 34.1h0M141.9 39.4h0M141.9 44.7h0M141.9 50h0M141.9 55.3h0M141.9 60.6h0M141.9 65.9h0M141.9 71.2h0M141.9 76.5h0M141.9 81.8h0M141.9 87.1h0M141.9 92.4h0M141.9 97.6h0M141.9 102.9h0M141.9 108.2h0M141.9 113.5h0M141.9 118.8h0M141.9 124.1h0M141.9 129.4h0M141.9 134.7h0M141.9 140h0M141.9 145.3h0M141.9 150.6h0M141.9 155.9h0M141.9 161.2h0M141.9 166.5h0M141.9 171.8h0M141.9 177.1h0M141.9 182.4h0M147.9 7.6h0M147.9 12.9h0M147.9 18.2h0M147.9 23.5h0M147.9 28.8h0M147.9 34.1h0M147.9 39.4h0M147.9 44.7h0M147.9 50h0M147.9 55.3h0M147.9 60.6h0M147.9 65.9h0M147.9 71.2h0M147.9 76.5h0M147.9 81.8h0M147.9 87.1h0M147.9 92.4h0M147.9 97.6h0M147.9 102.9h0M147.9 108.2h0M147.9 113.5h0M147.9 118.8h0M147.9 124.1h0M147.9 129.4h0M147.9 134.7h0M147.9 140h0M147.9 145.3h0M147.9 150.6h0M147.9 155.9h0M147.9 161.2h0M147.9 166.5h0M147.9 171.8h0M147.9 177.1h0M147.9 182.4h0M154 7.6h0M154 12.9h0M154 18.2h0M154 23.5h0M154 28.8h0M154 34.1h0M154 39.4h0M154 44.7h0M154 50h0M154 55.3h0M154 60.6h0M154 65.9h0M154 71.2h0M154 76.5h0M154 81.8h0M154 87.1h0M154 92.4h0M154 97.6h0M154 102.9h0M154 108.2h0M154 113.5h0M154 118.8h0M154 124.1h0M154 129.4h0M154 134.7h0M154 140h0M154 145.3h0M154 150.6h0M154 155.9h0M154 161.2h0M154 166.5h0M154 171.8h0M154 177.1h0M154 182.4h0M160 7.6h0M160 12.9h0M160 18.2h0M160 23.5h0M160 28.8h0M160 34.1h0M160 39.4h0M160 44.7h0M160 50h0M160 55.3h0M160 60.6h0M160 65.9h0M160 71.2h0M160 76.5h0M160 81.8h0M160 87.1h0M160 92.4h0M160 97.6h0M160 102.9h0M160 108.2h0M160 113.5h0M160 118.8h0M160 124.1h0M160 129.4h0M160 134.7h0M160 140h0M160 145.3h0M160 150.6h0M160 155.9h0M160 161.2h0M160 166.5h0M160 171.8h0M160 177.1h0M160 182.4h0M166 7.6h0M166 12.9h0M166 18.2h0M166 23.5h0M166 28.8h0M166 34.1h0M166 39.4h0M166 44.7h0M166 50h0M166 55.3h0M166 60.6h0M166 65.9h0M166 71.2h0M166 76.5h0M166 81.8h0M166 87.1h0M166 92.4h0M166 97.6h0M166 102.9h0M166 108.2h0M166 113.5h0M166 118.8h0M166 124.1h0M166 129.4h0M166 134.7h0M166 140h0M166 145.3h0M166 150.6h0M166 155.9h0M166 161.2h0M166 166.5h0M166 171.8h0M166 177.1h0M166 182.4h0M172.1 7.6h0M172.1 12.9h0M172.1 18.2h0M172.1 23.5h0M172.1 28.8h0M172.1 34.1h0M172.1 39.4h0M172.1 44.7h0M172.1 50h0M172.1 55.3h0M172.1 60.6h0M172.1 65.9h0M172.1 71.2h0M172.1 76.5h0M172.1 81.8h0M172.1 87.1h0M172.1 92.4h0M172.1 97.6h0M172.1 102.9h0M172.1 108.2h0M172.1 113.5h0M172.1 118.8h0M172.1 124.1h0M172.1 129.4h0M172.1 134.7h0M172.1 140h0M172.1 145.3h0M172.1 150.6h0M172.1 155.9h0M172.1 161.2h0M172.1 166.5h0M172.1 171.8h0M172.1 177.1h0M172.1 182.4h0M178.1 7.6h0M178.1 12.9h0M178.1 18.2h0M178.1 23.5h0M178.1 28.8h0M178.1 34.1h0M178.1 39.4h0M178.1 44.7h0M178.1 50h0M178.1 55.3h0M178.1 60.6h0M178.1 65.9h0M178.1 71.2h0M178.1 76.5h0M178.1 81.8h0M178.1 87.1h0M178.1 92.4h0M178.1 97.6h0M178.1 102.9h0M178.1 108.2h0M178.1 113.5h0M178.1 118.8h0M178.1 124.1h0M178.1 129.4h0M178.1 134.7h0M178.1 140h0M178.1 145.3h0M178.1 150.6h0M178.1 155.9h0M178.1 161.2h0M178.1 166.5h0M178.1 171.8h0M178.1 177.1h0M178.1 182.4h0M184.2 7.6h0M184.2 12.9h0M184.2 18.2h0M184.2 23.5h0M184.2 28.8h0M184.2 34.1h0M184.2 39.4h0M184.2 44.7h0M184.2 50h0M184.2 55.3h0M184.2 60.6h0M184.2 65.9h0M184.2 71.2h0M184.2 76.5h0M184.2 81.8h0M184.2 87.1h0M184.2 92.4h0M184.2 97.6h0M184.2 102.9h0M184.2 108.2h0M184.2 113.5h0M184.2 118.8h0M184.2 124.1h0M184.2 129.4h0M184.2 134.7h0M184.2 140h0M184.2 145.3h0M184.2 150.6h0M184.2 155.9h0M184.2 161.2h0M184.2 166.5h0M184.2 171.8h0M184.2 177.1h0M184.2 182.4h0M190.2 7.6h0M190.2 12.9h0M190.2 18.2h0M190.2 23.5h0M190.2 28.8h0M190.2 34.1h0M190.2 39.4h0M190.2 44.7h0M190.2 50h0M190.2 55.3h0M190.2 60.6h0M190.2 65.9h0M190.2 71.2h0M190.2 76.5h0M190.2 81.8h0M190.2 87.1h0M190.2 92.4h0M190.2 97.6h0M190.2 102.9h0M190.2 108.2h0M190.2 113.5h0M190.2 118.8h0M190.2 124.1h0M190.2 129.4h0M190.2 134.7h0M190.2 140h0M190.2 145.3h0M190.2 150.6h0M190.2 155.9h0M190.2 161.2h0M190.2 166.5h0M190.2 171.8h0M190.2 177.1h0M190.2 182.4h0M196.2 7.6h0M196.2 12.9h0M196.2 18.2h0M196.2 23.5h0M196.2 28.8h0M196.2 34.1h0M196.2 39.4h0M196.2 44.7h0M196.2 50h0M196.2 55.3h0M196.2 60.6h0M196.2 65.9h0M196.2 71.2h0M196.2 76.5h0M196.2 81.8h0M196.2 87.1h0M196.2 92.4h0M196.2 97.6h0M196.2 102.9h0M196.2 108.2h0M196.2 113.5h0M196.2 118.8h0M196.2 124.1h0M196.2 129.4h0M196.2 134.7h0M196.2 140h0M196.2 145.3h0M196.2 150.6h0M196.2 155.9h0M196.2 161.2h0M196.2 166.5h0M196.2 171.8h0M196.2 177.1h0M196.2 182.4h0M202.3 7.6h0M202.3 12.9h0M202.3 18.2h0M202.3 23.5h0M202.3 28.8h0M202.3 34.1h0M202.3 39.4h0M202.3 44.7h0M202.3 50h0M202.3 55.3h0M202.3 60.6h0M202.3 65.9h0M202.3 71.2h0M202.3 76.5h0M202.3 81.8h0M202.3 87.1h0M202.3 92.4h0M202.3 97.6h0M202.3 102.9h0M202.3 108.2h0M202.3 113.5h0M202.3 118.8h0M202.3 124.1h0M202.3 129.4h0M202.3 134.7h0M202.3 140h0M202.3 145.3h0M202.3 150.6h0M202.3 155.9h0M202.3 161.2h0M202.3 166.5h0M202.3 171.8h0M202.3 177.1h0M202.3 182.4h0M208.3 7.6h0M208.3 12.9h0M208.3 18.2h0M208.3 23.5h0M208.3 28.8h0M208.3 34.1h0M208.3 39.4h0M208.3 44.7h0M208.3 50h0M208.3 55.3h0M208.3 60.6h0M208.3 65.9h0M208.3 71.2h0M208.3 76.5h0M208.3 81.8h0M208.3 87.1h0M208.3 92.4h0M208.3 97.6h0M208.3 102.9h0M208.3 108.2h0M208.3 113.5h0M208.3 118.8h0M208.3 124.1h0M208.3 129.4h0M208.3 134.7h0M208.3 140h0M208.3 145.3h0M208.3 150.6h0M208.3 155.9h0M208.3 161.2h0M208.3 166.5h0M208.3 171.8h0M208.3 177.1h0M208.3 182.4h0M214.4 7.6h0M214.4 12.9h0M214.4 18.2h0M214.4 23.5h0M214.4 28.8h0M214.4 34.1h0M214.4 39.4h0M214.4 44.7h0M214.4 50h0M214.4 55.3h0M214.4 60.6h0M214.4 65.9h0M214.4 71.2h0M214.4 76.5h0M214.4 81.8h0M214.4 87.1h0M214.4 92.4h0M214.4 97.6h0M214.4 102.9h0M214.4 108.2h0M214.4 113.5h0M214.4 118.8h0M214.4 124.1h0M214.4 129.4h0M214.4 134.7h0M214.4 140h0M214.4 145.3h0M214.4 150.6h0M214.4 155.9h0M214.4 161.2h0M214.4 166.5h0M214.4 171.8h0M214.4 177.1h0M214.4 182.4h0M220.4 7.6h0M220.4 12.9h0M220.4 18.2h0M220.4 23.5h0M220.4 28.8h0M220.4 34.1h0M220.4 39.4h0M220.4 44.7h0M220.4 50h0M220.4 55.3h0M220.4 60.6h0M220.4 65.9h0M220.4 71.2h0M220.4 76.5h0M220.4 81.8h0M220.4 87.1h0M220.4 92.4h0M220.4 97.6h0M220.4 102.9h0M220.4 108.2h0M220.4 113.5h0M220.4 118.8h0M220.4 124.1h0M220.4 129.4h0M220.4 134.7h0M220.4 140h0M220.4 145.3h0M220.4 150.6h0M220.4 155.9h0M220.4 161.2h0M220.4 166.5h0M220.4 171.8h0M220.4 177.1h0M220.4 182.4h0M226.4 7.6h0M226.4 12.9h0M226.4 18.2h0M226.4 23.5h0M226.4 28.8h0M226.4 34.1h0M226.4 39.4h0M226.4 44.7h0M226.4 50h0M226.4 55.3h0M226.4 60.6h0M226.4 65.9h0M226.4 71.2h0M226.4 76.5h0M226.4 81.8h0M226.4 87.1h0M226.4 92.4h0M226.4 97.6h0M226.4 102.9h0M226.4 108.2h0M226.4 113.5h0M226.4 118.8h0M226.4 124.1h0M226.4 129.4h0M226.4 134.7h0M226.4 140h0M226.4 145.3h0M226.4 150.6h0M226.4 155.9h0M226.4 161.2h0M226.4 166.5h0M226.4 171.8h0M226.4 177.1h0M226.4 182.4h0M232.5 7.6h0M232.5 12.9h0M232.5 18.2h0M232.5 23.5h0M232.5 28.8h0M232.5 34.1h0M232.5 39.4h0M232.5 44.7h0M232.5 50h0M232.5 55.3h0M232.5 60.6h0M232.5 65.9h0M232.5 71.2h0M232.5 76.5h0M232.5 81.8h0M232.5 87.1h0M232.5 92.4h0M232.5 97.6h0M232.5 102.9h0M232.5 108.2h0M232.5 113.5h0M232.5 118.8h0M232.5 124.1h0M232.5 129.4h0M232.5 134.7h0M232.5 140h0M232.5 145.3h0M232.5 150.6h0M232.5 155.9h0M232.5 161.2h0M232.5 166.5h0M232.5 171.8h0M232.5 177.1h0M232.5 182.4h0M238.5 7.6h0M238.5 12.9h0M238.5 18.2h0M238.5 23.5h0M238.5 28.8h0M238.5 34.1h0M238.5 39.4h0M238.5 44.7h0M238.5 50h0M238.5 55.3h0M238.5 60.6h0M238.5 65.9h0M238.5 71.2h0M238.5 76.5h0M238.5 81.8h0M238.5 87.1h0M238.5 92.4h0M238.5 97.6h0M238.5 102.9h0M238.5 108.2h0M238.5 113.5h0M238.5 118.8h0M238.5 124.1h0M238.5 129.4h0M238.5 134.7h0M238.5 140h0M238.5 145.3h0M238.5 150.6h0M238.5 155.9h0M238.5 161.2h0M238.5 166.5h0M238.5 171.8h0M238.5 177.1h0M238.5 182.4h0M244.5 7.6h0M244.5 12.9h0M244.5 18.2h0M244.5 23.5h0M244.5 28.8h0M244.5 34.1h0M244.5 39.4h0M244.5 44.7h0M244.5 50h0M244.5 55.3h0M244.5 60.6h0M244.5 65.9h0M244.5 71.2h0M244.5 76.5h0M244.5 81.8h0M244.5 87.1h0M244.5 92.4h0M244.5 97.6h0M244.5 102.9h0M244.5 108.2h0M244.5 113.5h0M244.5 118.8h0M244.5 124.1h0M244.5 129.4h0M244.5 134.7h0M244.5 140h0M244.5 145.3h0M244.5 150.6h0M244.5 155.9h0M244.5 161.2h0M244.5 166.5h0M244.5 171.8h0M244.5 177.1h0M244.5 182.4h0M250.6 7.6h0M250.6 12.9h0M250.6 18.2h0M250.6 23.5h0M250.6 28.8h0M250.6 34.1h0M250.6 39.4h0M250.6 44.7h0M250.6 50h0M250.6 55.3h0M250.6 60.6h0M250.6 65.9h0M250.6 71.2h0M250.6 76.5h0M250.6 81.8h0M250.6 87.1h0M250.6 92.4h0M250.6 97.6h0M250.6 102.9h0M250.6 108.2h0M250.6 113.5h0M250.6 118.8h0M250.6 124.1h0M250.6 129.4h0M250.6 134.7h0M250.6 140h0M250.6 145.3h0M250.6 150.6h0M250.6 155.9h0M250.6 161.2h0M250.6 166.5h0M250.6 171.8h0M250.6 177.1h0M250.6 182.4h0M256.6 7.6h0M256.6 12.9h0M256.6 18.2h0M256.6 23.5h0M256.6 28.8h0M256.6 34.1h0M256.6 39.4h0M256.6 44.7h0M256.6 50h0M256.6 55.3h0M256.6 60.6h0M256.6 65.9h0M256.6 71.2h0M256.6 76.5h0M256.6 81.8h0M256.6 87.1h0M256.6 92.4h0M256.6 97.6h0M256.6 102.9h0M256.6 108.2h0M256.6 113.5h0M256.6 118.8h0M256.6 124.1h0M256.6 129.4h0M256.6 134.7h0M256.6 140h0M256.6 145.3h0M256.6 150.6h0M256.6 155.9h0M256.6 161.2h0M256.6 166.5h0M256.6 171.8h0M256.6 177.1h0M256.6 182.4h0M262.7 7.6h0M262.7 12.9h0M262.7 18.2h0M262.7 23.5h0M262.7 28.8h0M262.7 34.1h0M262.7 39.4h0M262.7 44.7h0M262.7 50h0M262.7 55.3h0M262.7 60.6h0M262.7 65.9h0M262.7 71.2h0M262.7 76.5h0M262.7 81.8h0M262.7 87.1h0M262.7 92.4h0M262.7 97.6h0M262.7 102.9h0M262.7 108.2h0M262.7 113.5h0M262.7 118.8h0M262.7 124.1h0M262.7 129.4h0M262.7 134.7h0M262.7 140h0M262.7 145.3h0M262.7 150.6h0M262.7 155.9h0M262.7 161.2h0M262.7 166.5h0M262.7 171.8h0M262.7 177.1h0M262.7 182.4h0M268.7 7.6h0M268.7 12.9h0M268.7 18.2h0M268.7 23.5h0M268.7 28.8h0M268.7 34.1h0M268.7 39.4h0M268.7 44.7h0M268.7 50h0M268.7 55.3h0M268.7 60.6h0M268.7 65.9h0M268.7 71.2h0M268.7 76.5h0M268.7 81.8h0M268.7 87.1h0M268.7 92.4h0M268.7 97.6h0M268.7 102.9h0M268.7 108.2h0M268.7 113.5h0M268.7 118.8h0M268.7 124.1h0M268.7 129.4h0M268.7 134.7h0M268.7 140h0M268.7 145.3h0M268.7 150.6h0M268.7 155.9h0M268.7 161.2h0M268.7 166.5h0M268.7 171.8h0M268.7 177.1h0M268.7 182.4h0M274.7 7.6h0M274.7 12.9h0M274.7 18.2h0M274.7 23.5h0M274.7 28.8h0M274.7 34.1h0M274.7 39.4h0M274.7 44.7h0M274.7 50h0M274.7 55.3h0M274.7 60.6h0M274.7 65.9h0M274.7 71.2h0M274.7 76.5h0M274.7 81.8h0M274.7 87.1h0M274.7 92.4h0M274.7 97.6h0M274.7 102.9h0M274.7 108.2h0M274.7 113.5h0M274.7 118.8h0M274.7 124.1h0M274.7 129.4h0M274.7 134.7h0M274.7 140h0M274.7 145.3h0M274.7 150.6h0M274.7 155.9h0M274.7 161.2h0M274.7 166.5h0M274.7 171.8h0M274.7 177.1h0M274.7 182.4h0M280.8 7.6h0M280.8 12.9h0M280.8 18.2h0M280.8 23.5h0M280.8 28.8h0M280.8 34.1h0M280.8 39.4h0M280.8 44.7h0M280.8 50h0M280.8 55.3h0M280.8 60.6h0M280.8 65.9h0M280.8 71.2h0M280.8 76.5h0M280.8 81.8h0M280.8 87.1h0M280.8 92.4h0M280.8 97.6h0M280.8 102.9h0M280.8 108.2h0M280.8 113.5h0M280.8 118.8h0M280.8 124.1h0M280.8 129.4h0M280.8 134.7h0M280.8 140h0M280.8 145.3h0M280.8 150.6h0M280.8 155.9h0M280.8 161.2h0M280.8 166.5h0M280.8 171.8h0M280.8 177.1h0M280.8 182.4h0M286.8 7.6h0M286.8 12.9h0M286.8 18.2h0M286.8 23.5h0M286.8 28.8h0M286.8 34.1h0M286.8 39.4h0M286.8 44.7h0M286.8 50h0M286.8 55.3h0M286.8 60.6h0M286.8 65.9h0M286.8 71.2h0M286.8 76.5h0M286.8 81.8h0M286.8 87.1h0M286.8 92.4h0M286.8 97.6h0M286.8 102.9h0M286.8 108.2h0M286.8 113.5h0M286.8 118.8h0M286.8 124.1h0M286.8 129.4h0M286.8 134.7h0M286.8 140h0M286.8 145.3h0M286.8 150.6h0M286.8 155.9h0" stroke="color-mix(in srgb,var(--text-faint) 55%,transparent)" stroke-width="2.7" stroke-linecap="round" fill="none"/><path d="M286.8 161.2h0M286.8 166.5h0M286.8 171.8h0M286.8 177.1h0M286.8 182.4h0M292.9 7.6h0M292.9 12.9h0M292.9 18.2h0M292.9 23.5h0M292.9 28.8h0M292.9 34.1h0M292.9 39.4h0M292.9 44.7h0M292.9 50h0M292.9 55.3h0M292.9 60.6h0M292.9 65.9h0M292.9 71.2h0M292.9 76.5h0M292.9 81.8h0M292.9 87.1h0M292.9 92.4h0M292.9 97.6h0M292.9 102.9h0M292.9 108.2h0M292.9 113.5h0M292.9 118.8h0M292.9 124.1h0M292.9 129.4h0M292.9 134.7h0M292.9 140h0M292.9 145.3h0M292.9 150.6h0M292.9 155.9h0M292.9 161.2h0M292.9 166.5h0M292.9 171.8h0M292.9 177.1h0M292.9 182.4h0M298.9 7.6h0M298.9 12.9h0M298.9 18.2h0M298.9 23.5h0M298.9 28.8h0M298.9 34.1h0M298.9 39.4h0M298.9 44.7h0M298.9 50h0M298.9 55.3h0M298.9 60.6h0M298.9 65.9h0M298.9 71.2h0M298.9 76.5h0M298.9 81.8h0M298.9 87.1h0M298.9 92.4h0M298.9 97.6h0M298.9 102.9h0M298.9 108.2h0M298.9 113.5h0M298.9 118.8h0M298.9 124.1h0M298.9 129.4h0M298.9 134.7h0M298.9 140h0M298.9 145.3h0M298.9 150.6h0M298.9 155.9h0M298.9 161.2h0M298.9 166.5h0M298.9 171.8h0M298.9 177.1h0M298.9 182.4h0M304.9 7.6h0M304.9 12.9h0M304.9 18.2h0M304.9 23.5h0M304.9 28.8h0M304.9 34.1h0M304.9 39.4h0M304.9 44.7h0M304.9 50h0M304.9 55.3h0M304.9 60.6h0M304.9 65.9h0M304.9 71.2h0M304.9 76.5h0M304.9 81.8h0M304.9 87.1h0M304.9 92.4h0M304.9 97.6h0M304.9 102.9h0M304.9 108.2h0M304.9 113.5h0M304.9 118.8h0M304.9 124.1h0M304.9 129.4h0M304.9 134.7h0M304.9 140h0M304.9 145.3h0M304.9 150.6h0M304.9 155.9h0M304.9 161.2h0M304.9 166.5h0M304.9 171.8h0M304.9 177.1h0M304.9 182.4h0M311 7.6h0M311 12.9h0M311 18.2h0M311 23.5h0M311 28.8h0M311 34.1h0M311 39.4h0M311 44.7h0M311 50h0M311 55.3h0M311 60.6h0M311 65.9h0M311 71.2h0M311 76.5h0M311 81.8h0M311 87.1h0M311 92.4h0M311 97.6h0M311 102.9h0M311 108.2h0M311 113.5h0M311 118.8h0M311 124.1h0M311 129.4h0M311 134.7h0M311 140h0" stroke="var(--grad-a)" stroke-width="4.1" stroke-linecap="round" fill="none"/><path d="M311 145.3h0M311 150.6h0M311 155.9h0M311 161.2h0M311 166.5h0M311 171.8h0M311 177.1h0M311 182.4h0" stroke="var(--mint)" stroke-width="4.1" stroke-linecap="round" fill="none"/></svg></div><figcaption data-i18n="dib.lee">Cada punto son mil empresas. En azul, pymes; en verde, grandes.</figcaption></figure></div></header>
+<section id="resumen"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="s1.t">Resumen</h2></div>
+<div class="grid"><article class="panel c-8"><span class="rot" data-i18n="res.rot">Respuesta corta</span>
 <p class="corta" data-i18n="res.corta">Hay una oportunidad real, pero la categoría ya está ocupada y la suscripción de analítica no es el modelo que escaló: en mercados con mandatos equivalentes, el ingreso vino del crédito y el factoraje.</p>
 <p data-i18n="res.p0">La obligación de emitir factura electrónica, documento equivalente, documento soporte y nómina electrónica creó en Colombia un repositorio nacional de documentos XML estructurados, validados por la DIAN y con detalle por línea.</p>
 <p data-i18n="res.p1">El informe concluye que existe una oportunidad real de convertir ese dato de cumplimiento en inteligencia de gestión —rentabilidad por producto, cliente y canal, fuga de clientes, erosión de precio, ciclos de caja—, pero que la categoría está más ocupada de lo que parece: proveedores de emisión, software contable y entrantes con capital de riesgo ya se mueven hacia esa capa.</p>
 <p data-i18n="res.p2">El cuello de botella técnico es homologar descripciones de productos escritas en texto libre. Y la evidencia internacional indica que, sobre mandatos fiscales equivalentes, el modelo que escaló no fue la suscripción de analítica, sino el crédito y el factoraje.</p>
-</article><aside class="panel nota c-4 reveal"><span class="rot" data-i18n="fi.rot">Ficha técnica</span><dl class="ficha">
+</article><aside class="panel nota c-4"><span class="rot" data-i18n="fi.rot">Ficha técnica</span><dl class="ficha">
 <dt data-i18n="fi.k0">Documento</dt><dd data-i18n="fi.v0">Documento de trabajo N.º 01</dd>
 <dt data-i18n="fi.k1">Corte</dt><dd data-i18n="fi.v1">Agosto de 2026</dd>
 <dt data-i18n="fi.k2">Ámbito</dt><dd data-i18n="fi.v2">Colombia</dd>
@@ -466,51 +434,51 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <dt data-i18n="fi.k6">JEL</dt><dd data-i18n="fi.v6">M15 · M41 · L86 · H25 · O33</dd>
 <dt data-i18n="fi.k7">Temas</dt><dd data-i18n="fi.v7">Factura electrónica · analítica de negocio · rentabilidad por cliente · cascada de precio · pymes</dd>
 </dl></aside></div></section>
-<section id="hallazgos"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">02 —</span><h2 class="sec-title" data-i18n="s2.t">Hallazgos clave</h2></div>
+<section id="hallazgos"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="s2.t">Hallazgos clave</h2></div>
 <div class="grid gf-f">
-<article class="panel gf c-6 reveal"><h3 data-i18n="gf0.t">Nueve de cada diez empresas son micro</h3><p data-i18n="gf0.s">Empresas de Colombia por tamaño, % del total. Las pequeñas y medianas, 133.358, son el mercado natural de una analítica de pago.</p>
+<article class="panel gf c-6"><h3 data-i18n="gf0.t">Nueve de cada diez empresas son micro</h3><p data-i18n="gf0.s">Empresas de Colombia por tamaño, % del total. Las pequeñas y medianas, 133.358, son el mercado natural de una analítica de pago.</p>
 <ul class="gb"><li class=ref><span data-i18n="gf0.n0">Micro</span><b data-i18n="gf0.v0">91,8 %</b><i style="--w:100.0%"></i></li><li><span data-i18n="gf0.n1">Pequeñas</span><b data-i18n="gf0.v1">6,1 %</b><i style="--w:6.6%"></i></li><li><span data-i18n="gf0.n2">Medianas</span><b data-i18n="gf0.v2">1,6 %</b><i style="--w:1.7%"></i></li><li class=ref><span data-i18n="gf0.n3">Grandes</span><b data-i18n="gf0.v3">0,5 %</b><i style="--w:0.5%"></i></li></ul>
 <p class="vnote" data-i18n="gf0.f">Fuente: Confecámaras – RUES; distribución por tamaño de 2023.</p></article>
-<article class="panel gf c-6 reveal"><h3 data-i18n="gf1.t">Donde el mandato maduró, ganó el crédito</h3><p data-i18n="gf1.s">Modelo dominante que se construyó sobre la factura electrónica en cada país.</p>
+<article class="panel gf c-6"><h3 data-i18n="gf1.t">Donde el mandato maduró, ganó el crédito</h3><p data-i18n="gf1.s">Modelo dominante que se construyó sobre la factura electrónica en cada país.</p>
 <div class="tw"><table class="vg"><thead><tr><th data-i18n="gf1.h0" scope="col">País</th><th data-i18n="gf1.h1" scope="col">Sistema</th><th data-i18n="gf1.h2" scope="col">Modelo dominante</th></tr></thead><tbody><tr><td data-i18n="gf1.c00">México</td><td data-i18n="gf1.c01">CFDI, 2014</td><td data-i18n="gf1.c02">Crédito y factoraje</td></tr><tr><td data-i18n="gf1.c10">Brasil</td><td data-i18n="gf1.c11">NF-e</td><td data-i18n="gf1.c12">ERP con originación de crédito</td></tr><tr><td data-i18n="gf1.c20">Chile</td><td data-i18n="gf1.c21">SII</td><td data-i18n="gf1.c22">Factoraje y gestión</td></tr><tr><td data-i18n="gf1.c30">Colombia</td><td data-i18n="gf1.c31">Desde 2019</td><td data-i18n="gf1.c32">En formación</td></tr><tr><td data-i18n="gf1.c40">España</td><td data-i18n="gf1.c41">Verifactu</td><td data-i18n="gf1.c42">Incipiente</td></tr></tbody></table></div>
 <p class="vnote" data-i18n="gf1.f">Fuente: elaboración propia con sitios de las empresas y prensa especializada.</p></article>
 </div>
 <div class="grid">
-<article class="panel hz c-4 reveal"><span class="num">01</span>
+<article class="panel hz c-4">
 <span class="estado ok" data-i18n="tg.h">Hecho verificado</span>
 <h3 data-i18n="hz.t0">El dato existe y es masivo</h3><p data-i18n="hz.d0">La DIAN recibe más de 32 millones de documentos electrónicos al día (dato de diciembre de 2024), en el estándar UBL 2.1 y con detalle por línea.</p></article>
-<article class="panel hz c-4 reveal"><span class="num">02</span>
+<article class="panel hz c-4">
 <span class="estado ok" data-i18n="tg.h">Hecho verificado</span>
 <h3 data-i18n="hz.t1">Precio, cantidad y valor son obligatorios</h3><p data-i18n="hz.d1">Por eso el análisis de precio, de concentración de clientes y de ciclos de caja es viable con el dato tal como viene.</p></article>
-<article class="panel hz c-4 reveal"><span class="num">03</span>
+<article class="panel hz c-4">
 <span class="estado ok" data-i18n="tg.h">Hecho verificado</span>
 <h3 data-i18n="hz.t2">Dos límites estructurales</h3><p data-i18n="hz.d2">El documento equivalente POS no identifica al comprador y la factura no trae el costo unitario del vendedor: la rentabilidad por cliente en el comercio minorista y el margen real por producto quedan condicionados.</p></article>
-<article class="panel hz c-6 reveal"><span class="num">04</span>
+<article class="panel hz c-6">
 <span class="estado uso" data-i18n="tg.i">Inferencia</span>
 <h3 data-i18n="hz.t3">Una categoría ocupada y en convergencia</h3><p data-i18n="hz.d3">Software contable, proveedores de emisión y entrantes con inteligencia artificial se desplazan hacia la capa analítica. Un entrante externo llega en desventaja frente a quienes ya tienen el dato y la relación con el cliente.</p></article>
-<article class="panel hz c-6 reveal"><span class="num">05</span>
+<article class="panel hz c-6">
 <span class="estado uso" data-i18n="tg.i">Inferencia</span>
 <h3 data-i18n="hz.t4">Lo que escaló fue el crédito, no la analítica</h3><p data-i18n="hz.d4">En mercados con mandatos equivalentes, como México y Brasil, la analítica funcionó como gancho de adquisición y el ingreso vino del crédito y el factoraje sobre la factura.</p></article>
 </div>
 <p class="vnote" data-i18n="hz.nota">La etiqueta indica cómo clasifica el propio informe cada afirmación: hecho verificado en fuente primaria o inferencia del análisis.</p>
 </section>
-<section id="implicaciones"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">03 —</span><h2 class="sec-title" data-i18n="si.t">Qué significa para una empresa</h2></div>
+<section id="implicaciones"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="si.t">Qué significa para una empresa</h2></div>
 <div class="grid">
-<article class="panel c-4 reveal"><h3 data-i18n="im.t0">Probar el cobro antes de construir</h3><p data-i18n="im.d0">No hay evidencia local de disposición a pagar por analítica pura, y la internacional sugiere que es baja. El primer paso es cobrar un diagnóstico puntual.</p></article>
-<article class="panel c-4 reveal"><h3 data-i18n="im.t1">Asegurar el acceso al dato</h3><p data-i18n="im.d1">La DIAN ya eliminó portales de descarga. Conviene un acuerdo con un proveedor autorizado o una integración con contrato, no un canal que otro puede cerrar.</p></article>
-<article class="panel c-4 reveal"><h3 data-i18n="im.t2">Medir la calidad con archivos reales</h3><p data-i18n="im.d2">El código de producto admite estándar propio y hay facturas de una sola línea. Antes de invertir, medir archivos de tres a cinco empresas del mismo sector.</p></article>
+<article class="panel c-4"><h3 data-i18n="im.t0">Probar el cobro antes de construir</h3><p data-i18n="im.d0">No hay evidencia local de disposición a pagar por analítica pura, y la internacional sugiere que es baja. El primer paso es cobrar un diagnóstico puntual.</p></article>
+<article class="panel c-4"><h3 data-i18n="im.t1">Asegurar el acceso al dato</h3><p data-i18n="im.d1">La DIAN ya eliminó portales de descarga. Conviene un acuerdo con un proveedor autorizado o una integración con contrato, no un canal que otro puede cerrar.</p></article>
+<article class="panel c-4"><h3 data-i18n="im.t2">Medir la calidad con archivos reales</h3><p data-i18n="im.d2">El código de producto admite estándar propio y hay facturas de una sola línea. Antes de invertir, medir archivos de tres a cinco empresas del mismo sector.</p></article>
 </div>
 <p class="vnote" data-i18n="im.nota">Inferencias del análisis, tomadas del informe completo.</p>
 </section>
-<section id="metodo"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">04 —</span><h2 class="sec-title" data-i18n="s3.t">Cómo se hizo</h2></div>
-<div class="grid"><article class="panel c-12 reveal"><ul>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="s3.t">Cómo se hizo</h2></div>
+<div class="grid"><article class="panel c-12"><ul>
 <li data-i18n="me.0">Investigación de escritorio con fuentes públicas: normativa y anexos técnicos de la DIAN, Confecámaras, DANE, Banco de la República, sitios web de las empresas citadas y prensa económica.</li>
 <li data-i18n="me.1">Cada afirmación relevante se clasifica como hecho verificado en fuente primaria, dato declarado por una parte interesada sin auditoría independiente o inferencia propia del análisis. Cuando un dato no se encontró, se declara como no encontrado en lugar de estimarlo.</li>
 <li data-i18n="me.2">Limitación principal: no hubo trabajo de campo con empresas ni inspección de archivos XML reales. Las conclusiones sobre la calidad del dato se derivan de la especificación técnica.</li>
 <li data-i18n="me.3">Las cifras de tracción de las empresas citadas provienen de declaraciones públicas de sus directivos y no han sido auditadas.</li>
 </ul></article></div></section>
-<section id="fuentes"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">05 —</span><h2 class="sec-title" data-i18n="sf.t">Fuentes principales</h2></div>
-<div class="grid"><article class="panel c-12 reveal"><ul class="fuentes">
+<section id="fuentes"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="sf.t">Fuentes principales</h2></div>
+<div class="grid"><article class="panel c-12"><ul class="fuentes">
 <li><a href="https://www.dian.gov.co/impuestos/factura-electronica/Documents/Anexo-Tecnico-Factura-Electronica-de-Venta-vr-1-9.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="fu.0">DIAN · Anexo técnico de factura electrónica de venta 1.9</span></a></li>
 <li><a href="https://www.dian.gov.co/normatividad/Normatividad/Resoluci%C3%B3n%20000165%20de%2001-11-2023.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="fu.1">DIAN · Resolución 000165 de 2023</span></a></li>
 <li><a href="https://www.dian.gov.co/impuestos/factura-electronica/documentacion/Paginas/normativa.aspx" target="_blank" rel="noopener noreferrer"><span data-i18n="fu.2">DIAN · Normativa de factura electrónica</span></a></li>
@@ -518,8 +486,8 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <li><a href="https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc" target="_blank" rel="noopener noreferrer"><span data-i18n="fu.4">DANE · Índice de precios al consumidor</span></a></li>
 <li><a href="https://confecamaras.org.co" target="_blank" rel="noopener noreferrer"><span data-i18n="fu.5">Confecámaras · Dinámica de creación de empresas</span></a></li>
 </ul><p class="vnote" data-i18n="fu.nota">La bibliografía completa está en el PDF.</p></article></div></section>
-<section id="vigencia"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">06 —</span><h2 class="sec-title" data-i18n="s4.t">Nota de vigencia y fe de erratas</h2></div>
-<div class="grid"><article class="panel c-12 reveal">
+<section id="vigencia"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="s4.t">Nota de vigencia y fe de erratas</h2></div>
+<div class="grid"><article class="panel c-12">
 <p data-i18n="vg.intro">El informe tiene corte de información en agosto de 2026. En noviembre de 2026 se revisaron sus cifras y normas más sensibles al tiempo; esto es lo que cambió o debe corregirse. El PDF se publica sin modificar su contenido.</p>
 <div class="tw"><table class="vg vig"><thead><tr><th data-i18n="vg.h1" scope="col">Tipo</th><th data-i18n="vg.h2" scope="col">Detalle</th></tr></thead><tbody>
 <tr><td><span class="estado alerta" data-i18n="vg.e">Errata</span></td><td data-i18n="vg.r0">Alza del salario mínimo de 2026: el informe dice 22,7 %. La cifra correcta es 23 % ($1.750.905; Decreto 0159 de 2026).</td></tr>
@@ -530,17 +498,17 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 </tbody></table></div>
 <p class="vnote" data-i18n="vg.fuentes">Fuentes de la revisión: Decreto 0159 de 2026 (Ministerio del Trabajo), Banco de la República, DANE y doctrina DIAN de 2026. Revisado en noviembre de 2026.</p>
 </article></div></section>
-<section id="informe"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><span class="sec-num">07 —</span><h2 class="sec-title" data-i18n="s5.t">Informe completo</h2></div>
-<div class="grid"><article class="panel nota cta-box c-12 reveal">
+<section id="informe"><div class="sec-head" style="--sec-accent:var(--gold);--sec-text:var(--gold-text)"><h2 class="sec-title" data-i18n="s5.t">Informe completo</h2></div>
+<div class="grid"><article class="panel nota cta-box c-12">
 <h3 data-i18n="inf.t">La monetización analítica de la facturación electrónica obligatoria en Colombia</h3>
 <p data-i18n="inf.p">Documento completo en español: marco normativo, dimensionamiento del mercado, cadena de valor y panorama competitivo, referentes internacionales, riesgos, escenarios y nota de incertidumbre técnica. Incluye resumen en inglés.</p>
-<a class="btn primary" data-i18n="inf.btn" href="informe-01-facturacion-electronica.pdf" download>↓ Descargar PDF · español · 10 páginas · 56 KB</a>
+<a class="btn primary" data-i18n="inf.btn" href="informe-01-facturacion-electronica.pdf" download>Descargar PDF en español (10 páginas, 56 KB)</a>
 </article></div></section>
-<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://matriz-ponderacion.vercel.app/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Matriz de ponderación" data-en="Weighted decision matrix">Matriz de ponderación</b></a><a class="next" data-int href="https://investigacion-asuntos-regulatorios.vercel.app/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="Asuntos regulatorios de producto" data-en="Product regulatory affairs">Asuntos regulatorios de producto</b></a></nav>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://matriz-ponderacion.vercel.app/"><small data-es="Anterior" data-en="Previous">Anterior</small><b data-es="Matriz de ponderación" data-en="Weighted decision matrix">Matriz de ponderación</b></a><a class="next" data-int href="https://investigacion-asuntos-regulatorios.vercel.app/"><small data-es="Siguiente" data-en="Next">Siguiente</small><b data-es="Asuntos regulatorios de producto" data-en="Product regulatory affairs">Asuntos regulatorios de producto</b></a></nav>
 </main>
-<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#investigacion"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#investigacion"><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
 <script>
-const I18N={"es": {"meta.title": "La monetización analítica de la facturación electrónica obligatoria en Colombia · Cuadernos de Investigación Sectorial", "meta.desc": "Investigación de mercado y de sector: si los datos de la factura electrónica de la DIAN pueden sostener un negocio de analítica de gestión, quién compite por esa oportunidad y qué la limita.", "nav.home": "Portafolio de Juan David Cano", "nav.serie": "Cuadernos de Investigación Sectorial", "nav.res": "Resumen", "nav.hal": "Hallazgos", "nav.imp": "Implicaciones", "nav.met": "Método", "nav.fue": "Fuentes", "nav.vig": "Vigencia", "nav.inf": "Informe", "nav.idioma": "Idioma", "nav.tema.aria": "Cambiar tema claro u oscuro", "nav.tema": "◐ Tema", "hero.eyebrow": "Documento de trabajo N.º 01 · Investigación de mercado y de sector", "hero.h1": "La monetización analítica de la <em>facturación electrónica obligatoria</em> en Colombia", "hero.lead": "¿Pueden los datos de la factura electrónica que administra la DIAN convertirse en un negocio de analítica de gestión? El informe dimensiona el dato, mapea quién compite por esa capa y señala qué limita la oportunidad.", "hero.by": "Autor:", "chip.0": "Datos a ago 2026", "chip.1": "Colombia", "chip.2": "Investigación de escritorio", "chip.3": "Fuentes públicas", "chip.4": "Informe en español", "cta.pdf": "↓ Descargar PDF · 56 KB", "cta.hal": "Ver hallazgos", "s1.t": "Resumen", "res.rot": "Respuesta corta", "res.corta": "Hay una oportunidad real, pero la categoría ya está ocupada y la suscripción de analítica no es el modelo que escaló: en mercados con mandatos equivalentes, el ingreso vino del crédito y el factoraje.", "res.p0": "La obligación de emitir factura electrónica, documento equivalente, documento soporte y nómina electrónica creó en Colombia un repositorio nacional de documentos XML estructurados, validados por la DIAN y con detalle por línea.", "res.p1": "El informe concluye que existe una oportunidad real de convertir ese dato de cumplimiento en inteligencia de gestión —rentabilidad por producto, cliente y canal, fuga de clientes, erosión de precio, ciclos de caja—, pero que la categoría está más ocupada de lo que parece: proveedores de emisión, software contable y entrantes con capital de riesgo ya se mueven hacia esa capa.", "res.p2": "El cuello de botella técnico es homologar descripciones de productos escritas en texto libre. Y la evidencia internacional indica que, sobre mandatos fiscales equivalentes, el modelo que escaló no fue la suscripción de analítica, sino el crédito y el factoraje.", "fi.rot": "Ficha técnica", "fi.k0": "Documento", "fi.v0": "Documento de trabajo N.º 01", "fi.k1": "Corte", "fi.v1": "Agosto de 2026", "fi.k2": "Ámbito", "fi.v2": "Colombia", "fi.k3": "Naturaleza", "fi.v3": "Investigación de escritorio con fuentes públicas", "fi.k4": "Extensión", "fi.v4": "10 páginas", "fi.k5": "Idioma", "fi.v5": "Español, con resumen en inglés", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Temas", "fi.v7": "Factura electrónica · analítica de negocio · rentabilidad por cliente · cascada de precio · pymes", "s2.t": "Hallazgos clave", "gf0.t": "Nueve de cada diez empresas son micro", "gf0.s": "Empresas de Colombia por tamaño, % del total. Las pequeñas y medianas, 133.358, son el mercado natural de una analítica de pago.", "gf0.n0": "Micro", "gf0.v0": "91,8 %", "gf0.n1": "Pequeñas", "gf0.v1": "6,1 %", "gf0.n2": "Medianas", "gf0.v2": "1,6 %", "gf0.n3": "Grandes", "gf0.v3": "0,5 %", "gf0.f": "Fuente: Confecámaras – RUES; distribución por tamaño de 2023.", "gf1.t": "Donde el mandato maduró, ganó el crédito", "gf1.s": "Modelo dominante que se construyó sobre la factura electrónica en cada país.", "gf1.h0": "País", "gf1.h1": "Sistema", "gf1.h2": "Modelo dominante", "gf1.c00": "México", "gf1.c01": "CFDI, 2014", "gf1.c02": "Crédito y factoraje", "gf1.c10": "Brasil", "gf1.c11": "NF-e", "gf1.c12": "ERP con originación de crédito", "gf1.c20": "Chile", "gf1.c21": "SII", "gf1.c22": "Factoraje y gestión", "gf1.c30": "Colombia", "gf1.c31": "Desde 2019", "gf1.c32": "En formación", "gf1.c40": "España", "gf1.c41": "Verifactu", "gf1.c42": "Incipiente", "gf1.f": "Fuente: elaboración propia con sitios de las empresas y prensa especializada.", "tg.h": "Hecho verificado", "tg.i": "Inferencia", "hz.t0": "El dato existe y es masivo", "hz.d0": "La DIAN recibe más de 32 millones de documentos electrónicos al día (dato de diciembre de 2024), en el estándar UBL 2.1 y con detalle por línea.", "hz.t1": "Precio, cantidad y valor son obligatorios", "hz.d1": "Por eso el análisis de precio, de concentración de clientes y de ciclos de caja es viable con el dato tal como viene.", "hz.t2": "Dos límites estructurales", "hz.d2": "El documento equivalente POS no identifica al comprador y la factura no trae el costo unitario del vendedor: la rentabilidad por cliente en el comercio minorista y el margen real por producto quedan condicionados.", "hz.t3": "Una categoría ocupada y en convergencia", "hz.d3": "Software contable, proveedores de emisión y entrantes con inteligencia artificial se desplazan hacia la capa analítica. Un entrante externo llega en desventaja frente a quienes ya tienen el dato y la relación con el cliente.", "hz.t4": "Lo que escaló fue el crédito, no la analítica", "hz.d4": "En mercados con mandatos equivalentes, como México y Brasil, la analítica funcionó como gancho de adquisición y el ingreso vino del crédito y el factoraje sobre la factura.", "hz.nota": "La etiqueta indica cómo clasifica el propio informe cada afirmación: hecho verificado en fuente primaria o inferencia del análisis.", "si.t": "Qué significa para una empresa", "im.t0": "Probar el cobro antes de construir", "im.d0": "No hay evidencia local de disposición a pagar por analítica pura, y la internacional sugiere que es baja. El primer paso es cobrar un diagnóstico puntual.", "im.t1": "Asegurar el acceso al dato", "im.d1": "La DIAN ya eliminó portales de descarga. Conviene un acuerdo con un proveedor autorizado o una integración con contrato, no un canal que otro puede cerrar.", "im.t2": "Medir la calidad con archivos reales", "im.d2": "El código de producto admite estándar propio y hay facturas de una sola línea. Antes de invertir, medir archivos de tres a cinco empresas del mismo sector.", "im.nota": "Inferencias del análisis, tomadas del informe completo.", "s3.t": "Cómo se hizo", "me.0": "Investigación de escritorio con fuentes públicas: normativa y anexos técnicos de la DIAN, Confecámaras, DANE, Banco de la República, sitios web de las empresas citadas y prensa económica.", "me.1": "Cada afirmación relevante se clasifica como hecho verificado en fuente primaria, dato declarado por una parte interesada sin auditoría independiente o inferencia propia del análisis. Cuando un dato no se encontró, se declara como no encontrado en lugar de estimarlo.", "me.2": "Limitación principal: no hubo trabajo de campo con empresas ni inspección de archivos XML reales. Las conclusiones sobre la calidad del dato se derivan de la especificación técnica.", "me.3": "Las cifras de tracción de las empresas citadas provienen de declaraciones públicas de sus directivos y no han sido auditadas.", "sf.t": "Fuentes principales", "fu.0": "DIAN · Anexo técnico de factura electrónica de venta 1.9", "fu.1": "DIAN · Resolución 000165 de 2023", "fu.2": "DIAN · Normativa de factura electrónica", "fu.3": "La República (dic. 2024) · Documentos electrónicos que recibe la DIAN", "fu.4": "DANE · Índice de precios al consumidor", "fu.5": "Confecámaras · Dinámica de creación de empresas", "fu.nota": "La bibliografía completa está en el PDF.", "s4.t": "Nota de vigencia y fe de erratas", "vg.e": "Errata", "vg.a": "Actualización", "vg.c": "Aclaración", "vg.intro": "El informe tiene corte de información en agosto de 2026. En noviembre de 2026 se revisaron sus cifras y normas más sensibles al tiempo; esto es lo que cambió o debe corregirse. El PDF se publica sin modificar su contenido.", "vg.h1": "Tipo", "vg.h2": "Detalle", "vg.r0": "Alza del salario mínimo de 2026: el informe dice 22,7 %. La cifra correcta es 23 % ($1.750.905; Decreto 0159 de 2026).", "vg.r1": "Tasa de intervención del Banco de la República: 12,00 % en el informe; 12,25 % desde el 30 de septiembre de 2026.", "vg.r2": "Inflación anual: el informe usa la de junio de 2026 (6,14 %); en octubre de 2026 fue de 6,30 %.", "vg.r3": "Marco normativo: las resoluciones de factura electrónica quedaron compiladas en la Resolución Única DIAN 000227 de 2025. El anexo técnico 1.9 sigue vigente.", "vg.r4": "La leyenda «documento de trabajo de circulación restringida» del PDF corresponde a la versión de trabajo. El documento se publica en noviembre de 2026.", "vg.fuentes": "Fuentes de la revisión: Decreto 0159 de 2026 (Ministerio del Trabajo), Banco de la República, DANE y doctrina DIAN de 2026. Revisado en noviembre de 2026.", "s5.t": "Informe completo", "inf.t": "La monetización analítica de la facturación electrónica obligatoria en Colombia", "inf.p": "Documento completo en español: marco normativo, dimensionamiento del mercado, cadena de valor y panorama competitivo, referentes internacionales, riesgos, escenarios y nota de incertidumbre técnica. Incluye resumen en inglés.", "inf.btn": "↓ Descargar PDF · español · 10 páginas · 56 KB", "ft.serie": "Cuadernos de Investigación Sectorial", "ft.der": "Todos los derechos reservados", "ft.volver": "← Volver al portafolio"}, "en": {"meta.title": "Business analytics on Colombia's mandatory electronic invoicing data · Sector Research Papers", "meta.desc": "Market and sector study: whether Colombia's e-invoicing data can support a business-analytics business, who is competing for that opportunity and what limits it.", "nav.home": "Juan David Cano's portfolio", "nav.serie": "Sector Research Papers", "nav.res": "Summary", "nav.hal": "Findings", "nav.imp": "Implications", "nav.met": "Method", "nav.fue": "Sources", "nav.vig": "Updates", "nav.inf": "Report", "nav.idioma": "Language", "nav.tema.aria": "Switch light or dark theme", "nav.tema": "◐ Theme", "hero.eyebrow": "Working paper No. 01 · Market and sector study", "hero.h1": "Business analytics on Colombia's <em>mandatory electronic invoicing</em> data", "hero.lead": "Can the e-invoicing data managed by Colombia's tax authority (DIAN) become a business-analytics business? The study sizes the data, maps who is competing for that layer and identifies what limits the opportunity.", "hero.by": "Author:", "chip.0": "Data as of Aug 2026", "chip.1": "Colombia", "chip.2": "Desk research", "chip.3": "Public sources", "chip.4": "Report in Spanish", "cta.pdf": "↓ Download PDF (in Spanish) · 56 KB", "cta.hal": "See findings", "s1.t": "Summary", "res.rot": "Short answer", "res.corta": "The opportunity is real, but the category is already crowded and analytics subscriptions are not the model that scaled: in markets with equivalent mandates, revenue came from credit and factoring.", "res.p0": "Colombia's requirement to issue electronic invoices, equivalent documents, supporting documents and electronic payroll has created a national repository of structured XML documents, pre-validated by the tax authority (DIAN) and itemized line by line.", "res.p1": "The study finds a genuine opportunity to turn this compliance data into management intelligence (profitability by product, customer and channel, customer churn, price erosion, cash cycles), but the category is more crowded than it looks: e-invoicing providers, accounting software vendors and venture-backed entrants are already moving into that layer.", "res.p2": "The key technical bottleneck is harmonizing free-text product descriptions. And international evidence shows that, under comparable tax mandates, the model that scaled was not analytics subscriptions but credit and factoring.", "fi.rot": "Fact sheet", "fi.k0": "Paper", "fi.v0": "Working paper No. 01", "fi.k1": "Cut-off", "fi.v1": "August 2026", "fi.k2": "Scope", "fi.v2": "Colombia", "fi.k3": "Type", "fi.v3": "Desk research based on public sources", "fi.k4": "Length", "fi.v4": "10 pages", "fi.k5": "Language", "fi.v5": "Spanish, with an English abstract", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Topics", "fi.v7": "E-invoicing · business analytics · customer profitability · price waterfall · SMEs", "s2.t": "Key findings", "gf0.t": "Nine out of ten companies are micro-enterprises", "gf0.s": "Companies in Colombia by size, % of the total. The 133,358 small and medium-sized ones are the natural market for paid analytics.", "gf0.n0": "Micro", "gf0.v0": "91.8%", "gf0.n1": "Small", "gf0.v1": "6.1%", "gf0.n2": "Medium", "gf0.v2": "1.6%", "gf0.n3": "Large", "gf0.v3": "0.5%", "gf0.f": "Source: Confecámaras – RUES; 2023 size distribution.", "gf1.t": "Where the mandate matured, credit won", "gf1.s": "The dominant model built on e-invoicing in each country.", "gf1.h0": "Country", "gf1.h1": "System", "gf1.h2": "Dominant model", "gf1.c00": "Mexico", "gf1.c01": "CFDI, 2014", "gf1.c02": "Credit and factoring", "gf1.c10": "Brazil", "gf1.c11": "NF-e", "gf1.c12": "ERP with credit origination", "gf1.c20": "Chile", "gf1.c21": "SII", "gf1.c22": "Factoring and management", "gf1.c30": "Colombia", "gf1.c31": "Since 2019", "gf1.c32": "Taking shape", "gf1.c40": "Spain", "gf1.c41": "Verifactu", "gf1.c42": "Early stage", "gf1.f": "Source: own work based on company websites and trade press.", "tg.h": "Verified fact", "tg.i": "Inference", "hz.t0": "The data exists at scale", "hz.d0": "DIAN receives more than 32 million electronic documents a day (December 2024 figure), in the UBL 2.1 standard and itemized line by line.", "hz.t1": "Price, quantity and value are mandatory", "hz.d1": "That makes price, customer-concentration and cash-cycle analysis feasible with the data as it comes.", "hz.t2": "Two structural limits", "hz.d2": "The POS equivalent document does not identify the buyer and invoices do not carry the seller's unit cost, so customer profitability in retail and true product margin are constrained.", "hz.t3": "A crowded, converging category", "hz.d3": "Accounting software, e-invoicing providers and AI-driven entrants are moving into the analytics layer. An outside entrant starts at a disadvantage against players that already hold the data and the customer relationship.", "hz.t4": "Credit, not analytics, is what scaled", "hz.d4": "In markets with equivalent mandates, such as Mexico and Brazil, analytics worked as an acquisition hook and revenue came from invoice-based lending and factoring.", "hz.nota": "Each label reflects how the report itself classifies the statement: a fact verified in a primary source, or an inference from the analysis.", "si.t": "What it means for a business", "im.t0": "Test willingness to pay before building", "im.d0": "There is no local evidence of willingness to pay for analytics alone, and international evidence suggests it is low. The first step is charging for a one-off diagnosis.", "im.t1": "Secure access to the data", "im.d1": "DIAN has already shut down download portals. An agreement with an authorized provider or a contracted integration is safer than a channel someone else can close.", "im.t2": "Measure quality with real files", "im.d2": "Product codes can follow in-house standards and some invoices have a single line. Before investing, measure files from three to five companies in the same industry.", "im.nota": "Inferences from the analysis, taken from the full report.", "s3.t": "How it was done", "me.0": "Desk research based on public sources: DIAN regulations and technical annexes, Confecámaras, DANE (national statistics office), Banco de la República (central bank), the websites of the companies cited and business press.", "me.1": "Every relevant statement is classified as a fact verified in a primary source, a figure reported by an interested party without independent audit, or an inference from the analysis. When a figure could not be found, it is reported as not found rather than estimated.", "me.2": "Main limitation: there was no fieldwork with companies and no inspection of real XML files. Conclusions about data quality are derived from the technical specification.", "me.3": "Traction figures for the companies cited come from their executives' public statements and have not been audited.", "sf.t": "Main sources", "fu.0": "DIAN · E-invoicing technical annex 1.9", "fu.1": "DIAN · Resolution 000165 of 2023", "fu.2": "DIAN · E-invoicing regulations", "fu.3": "La República (Dec 2024) · Electronic documents received by DIAN", "fu.4": "DANE · Consumer price index", "fu.5": "Confecámaras · Business creation report", "fu.nota": "The full bibliography is in the PDF.", "s4.t": "Update note and errata", "vg.e": "Erratum", "vg.a": "Update", "vg.c": "Clarification", "vg.intro": "The report's information cut-off is August 2026. Its most time-sensitive figures and regulations were reviewed in November 2026; this is what has changed or needs correcting. The PDF is published with its content unchanged.", "vg.h1": "Type", "vg.h2": "Detail", "vg.r0": "2026 minimum wage increase: the report states 22.7%. The correct figure is 23% (COP 1,750,905; Decree 0159 of 2026).", "vg.r1": "Central bank policy rate: 12.00% in the report; 12.25% since September 30, 2026.", "vg.r2": "Annual inflation: the report uses the June 2026 figure (6.14%); in October 2026 it was 6.30%.", "vg.r3": "Regulatory framework: the e-invoicing resolutions were consolidated into DIAN's Single Resolution 000227 of 2025. Technical annex 1.9 remains in force.", "vg.r4": "The PDF's “restricted-circulation working paper” notice belongs to the working version. The paper was published in November 2026.", "vg.fuentes": "Sources for this review: Decree 0159 of 2026 (Ministry of Labor), Banco de la República, DANE and 2026 DIAN rulings. Reviewed in November 2026.", "s5.t": "Full report", "inf.t": "Business analytics on Colombia's mandatory electronic invoicing data", "inf.p": "Full paper in Spanish: regulatory framework, market sizing, value chain and competitive landscape, international benchmarks, risks, scenarios and a technical uncertainty note. Includes an English abstract.", "inf.btn": "↓ Download PDF · Spanish · 10 pages · 56 KB", "ft.serie": "Sector Research Papers", "ft.der": "All rights reserved", "ft.volver": "← Back to portfolio"}};
+const I18N={"es": {"meta.title": "La monetización analítica de la facturación electrónica obligatoria en Colombia · Cuadernos de Investigación Sectorial", "meta.desc": "Investigación de mercado y de sector: si los datos de la factura electrónica de la DIAN pueden sostener un negocio de analítica de gestión, quién compite por esa oportunidad y qué la limita.", "nav.home": "Portafolio de Juan David Cano", "nav.serie": "Cuadernos de Investigación Sectorial", "nav.res": "Resumen", "nav.hal": "Hallazgos", "nav.imp": "Implicaciones", "nav.met": "Método", "nav.fue": "Fuentes", "nav.vig": "Vigencia", "nav.inf": "Informe", "nav.idioma": "Idioma", "nav.tema.aria": "Cambiar tema claro u oscuro", "nav.tema": "◐ Tema", "hero.eyebrow": "Documento de trabajo N.º 01 · Investigación de mercado y de sector", "hero.h1": "La monetización analítica de la <em>facturación electrónica obligatoria</em> en Colombia", "hero.lead": "¿Pueden los datos de la factura electrónica que administra la DIAN convertirse en un negocio de analítica de gestión? El informe dimensiona el dato, mapea quién compite por esa capa y señala qué limita la oportunidad.", "hero.by": "Autor:", "chip.0": "Datos a ago 2026", "chip.1": "Colombia", "chip.2": "Investigación de escritorio", "chip.3": "Fuentes públicas", "chip.4": "Informe en español", "cta.pdf": "Descargar PDF (56 KB)", "cta.hal": "Ver hallazgos", "dib.lee": "Cada punto son mil empresas. En azul, pymes; en verde, grandes.", "s1.t": "Resumen", "res.rot": "Respuesta corta", "res.corta": "Hay una oportunidad real, pero la categoría ya está ocupada y la suscripción de analítica no es el modelo que escaló: en mercados con mandatos equivalentes, el ingreso vino del crédito y el factoraje.", "res.p0": "La obligación de emitir factura electrónica, documento equivalente, documento soporte y nómina electrónica creó en Colombia un repositorio nacional de documentos XML estructurados, validados por la DIAN y con detalle por línea.", "res.p1": "El informe concluye que existe una oportunidad real de convertir ese dato de cumplimiento en inteligencia de gestión —rentabilidad por producto, cliente y canal, fuga de clientes, erosión de precio, ciclos de caja—, pero que la categoría está más ocupada de lo que parece: proveedores de emisión, software contable y entrantes con capital de riesgo ya se mueven hacia esa capa.", "res.p2": "El cuello de botella técnico es homologar descripciones de productos escritas en texto libre. Y la evidencia internacional indica que, sobre mandatos fiscales equivalentes, el modelo que escaló no fue la suscripción de analítica, sino el crédito y el factoraje.", "fi.rot": "Ficha técnica", "fi.k0": "Documento", "fi.v0": "Documento de trabajo N.º 01", "fi.k1": "Corte", "fi.v1": "Agosto de 2026", "fi.k2": "Ámbito", "fi.v2": "Colombia", "fi.k3": "Naturaleza", "fi.v3": "Investigación de escritorio con fuentes públicas", "fi.k4": "Extensión", "fi.v4": "10 páginas", "fi.k5": "Idioma", "fi.v5": "Español, con resumen en inglés", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Temas", "fi.v7": "Factura electrónica · analítica de negocio · rentabilidad por cliente · cascada de precio · pymes", "s2.t": "Hallazgos clave", "gf0.t": "Nueve de cada diez empresas son micro", "gf0.s": "Empresas de Colombia por tamaño, % del total. Las pequeñas y medianas, 133.358, son el mercado natural de una analítica de pago.", "gf0.n0": "Micro", "gf0.v0": "91,8 %", "gf0.n1": "Pequeñas", "gf0.v1": "6,1 %", "gf0.n2": "Medianas", "gf0.v2": "1,6 %", "gf0.n3": "Grandes", "gf0.v3": "0,5 %", "gf0.f": "Fuente: Confecámaras – RUES; distribución por tamaño de 2023.", "gf1.t": "Donde el mandato maduró, ganó el crédito", "gf1.s": "Modelo dominante que se construyó sobre la factura electrónica en cada país.", "gf1.h0": "País", "gf1.h1": "Sistema", "gf1.h2": "Modelo dominante", "gf1.c00": "México", "gf1.c01": "CFDI, 2014", "gf1.c02": "Crédito y factoraje", "gf1.c10": "Brasil", "gf1.c11": "NF-e", "gf1.c12": "ERP con originación de crédito", "gf1.c20": "Chile", "gf1.c21": "SII", "gf1.c22": "Factoraje y gestión", "gf1.c30": "Colombia", "gf1.c31": "Desde 2019", "gf1.c32": "En formación", "gf1.c40": "España", "gf1.c41": "Verifactu", "gf1.c42": "Incipiente", "gf1.f": "Fuente: elaboración propia con sitios de las empresas y prensa especializada.", "tg.h": "Hecho verificado", "tg.i": "Inferencia", "hz.t0": "El dato existe y es masivo", "hz.d0": "La DIAN recibe más de 32 millones de documentos electrónicos al día (dato de diciembre de 2024), en el estándar UBL 2.1 y con detalle por línea.", "hz.t1": "Precio, cantidad y valor son obligatorios", "hz.d1": "Por eso el análisis de precio, de concentración de clientes y de ciclos de caja es viable con el dato tal como viene.", "hz.t2": "Dos límites estructurales", "hz.d2": "El documento equivalente POS no identifica al comprador y la factura no trae el costo unitario del vendedor: la rentabilidad por cliente en el comercio minorista y el margen real por producto quedan condicionados.", "hz.t3": "Una categoría ocupada y en convergencia", "hz.d3": "Software contable, proveedores de emisión y entrantes con inteligencia artificial se desplazan hacia la capa analítica. Un entrante externo llega en desventaja frente a quienes ya tienen el dato y la relación con el cliente.", "hz.t4": "Lo que escaló fue el crédito, no la analítica", "hz.d4": "En mercados con mandatos equivalentes, como México y Brasil, la analítica funcionó como gancho de adquisición y el ingreso vino del crédito y el factoraje sobre la factura.", "hz.nota": "La etiqueta indica cómo clasifica el propio informe cada afirmación: hecho verificado en fuente primaria o inferencia del análisis.", "si.t": "Qué significa para una empresa", "im.t0": "Probar el cobro antes de construir", "im.d0": "No hay evidencia local de disposición a pagar por analítica pura, y la internacional sugiere que es baja. El primer paso es cobrar un diagnóstico puntual.", "im.t1": "Asegurar el acceso al dato", "im.d1": "La DIAN ya eliminó portales de descarga. Conviene un acuerdo con un proveedor autorizado o una integración con contrato, no un canal que otro puede cerrar.", "im.t2": "Medir la calidad con archivos reales", "im.d2": "El código de producto admite estándar propio y hay facturas de una sola línea. Antes de invertir, medir archivos de tres a cinco empresas del mismo sector.", "im.nota": "Inferencias del análisis, tomadas del informe completo.", "s3.t": "Cómo se hizo", "me.0": "Investigación de escritorio con fuentes públicas: normativa y anexos técnicos de la DIAN, Confecámaras, DANE, Banco de la República, sitios web de las empresas citadas y prensa económica.", "me.1": "Cada afirmación relevante se clasifica como hecho verificado en fuente primaria, dato declarado por una parte interesada sin auditoría independiente o inferencia propia del análisis. Cuando un dato no se encontró, se declara como no encontrado en lugar de estimarlo.", "me.2": "Limitación principal: no hubo trabajo de campo con empresas ni inspección de archivos XML reales. Las conclusiones sobre la calidad del dato se derivan de la especificación técnica.", "me.3": "Las cifras de tracción de las empresas citadas provienen de declaraciones públicas de sus directivos y no han sido auditadas.", "sf.t": "Fuentes principales", "fu.0": "DIAN · Anexo técnico de factura electrónica de venta 1.9", "fu.1": "DIAN · Resolución 000165 de 2023", "fu.2": "DIAN · Normativa de factura electrónica", "fu.3": "La República (dic. 2024) · Documentos electrónicos que recibe la DIAN", "fu.4": "DANE · Índice de precios al consumidor", "fu.5": "Confecámaras · Dinámica de creación de empresas", "fu.nota": "La bibliografía completa está en el PDF.", "s4.t": "Nota de vigencia y fe de erratas", "vg.e": "Errata", "vg.a": "Actualización", "vg.c": "Aclaración", "vg.intro": "El informe tiene corte de información en agosto de 2026. En noviembre de 2026 se revisaron sus cifras y normas más sensibles al tiempo; esto es lo que cambió o debe corregirse. El PDF se publica sin modificar su contenido.", "vg.h1": "Tipo", "vg.h2": "Detalle", "vg.r0": "Alza del salario mínimo de 2026: el informe dice 22,7 %. La cifra correcta es 23 % ($1.750.905; Decreto 0159 de 2026).", "vg.r1": "Tasa de intervención del Banco de la República: 12,00 % en el informe; 12,25 % desde el 30 de septiembre de 2026.", "vg.r2": "Inflación anual: el informe usa la de junio de 2026 (6,14 %); en octubre de 2026 fue de 6,30 %.", "vg.r3": "Marco normativo: las resoluciones de factura electrónica quedaron compiladas en la Resolución Única DIAN 000227 de 2025. El anexo técnico 1.9 sigue vigente.", "vg.r4": "La leyenda «documento de trabajo de circulación restringida» del PDF corresponde a la versión de trabajo. El documento se publica en noviembre de 2026.", "vg.fuentes": "Fuentes de la revisión: Decreto 0159 de 2026 (Ministerio del Trabajo), Banco de la República, DANE y doctrina DIAN de 2026. Revisado en noviembre de 2026.", "s5.t": "Informe completo", "inf.t": "La monetización analítica de la facturación electrónica obligatoria en Colombia", "inf.p": "Documento completo en español: marco normativo, dimensionamiento del mercado, cadena de valor y panorama competitivo, referentes internacionales, riesgos, escenarios y nota de incertidumbre técnica. Incluye resumen en inglés.", "inf.btn": "Descargar PDF en español (10 páginas, 56 KB)", "ft.serie": "Cuadernos de Investigación Sectorial", "ft.der": "Todos los derechos reservados", "ft.volver": "Volver al portafolio"}, "en": {"meta.title": "Business analytics on Colombia's mandatory electronic invoicing data · Sector Research Papers", "meta.desc": "Market and sector study: whether Colombia's e-invoicing data can support a business-analytics business, who is competing for that opportunity and what limits it.", "nav.home": "Juan David Cano's portfolio", "nav.serie": "Sector Research Papers", "nav.res": "Summary", "nav.hal": "Findings", "nav.imp": "Implications", "nav.met": "Method", "nav.fue": "Sources", "nav.vig": "Updates", "nav.inf": "Report", "nav.idioma": "Language", "nav.tema.aria": "Switch light or dark theme", "nav.tema": "◐ Theme", "hero.eyebrow": "Working paper No. 01 · Market and sector study", "hero.h1": "Business analytics on Colombia's <em>mandatory electronic invoicing</em> data", "hero.lead": "Can the e-invoicing data managed by Colombia's tax authority (DIAN) become a business-analytics business? The study sizes the data, maps who is competing for that layer and identifies what limits the opportunity.", "hero.by": "Author:", "chip.0": "Data as of Aug 2026", "chip.1": "Colombia", "chip.2": "Desk research", "chip.3": "Public sources", "chip.4": "Report in Spanish", "cta.pdf": "Download PDF in Spanish (56 KB)", "cta.hal": "See findings", "dib.lee": "Each dot is a thousand companies. Blue, SMEs; green, large.", "s1.t": "Summary", "res.rot": "Short answer", "res.corta": "The opportunity is real, but the category is already crowded and analytics subscriptions are not the model that scaled: in markets with equivalent mandates, revenue came from credit and factoring.", "res.p0": "Colombia's requirement to issue electronic invoices, equivalent documents, supporting documents and electronic payroll has created a national repository of structured XML documents, pre-validated by the tax authority (DIAN) and itemized line by line.", "res.p1": "The study finds a genuine opportunity to turn this compliance data into management intelligence (profitability by product, customer and channel, customer churn, price erosion, cash cycles), but the category is more crowded than it looks: e-invoicing providers, accounting software vendors and venture-backed entrants are already moving into that layer.", "res.p2": "The key technical bottleneck is harmonizing free-text product descriptions. And international evidence shows that, under comparable tax mandates, the model that scaled was not analytics subscriptions but credit and factoring.", "fi.rot": "Fact sheet", "fi.k0": "Paper", "fi.v0": "Working paper No. 01", "fi.k1": "Cut-off", "fi.v1": "August 2026", "fi.k2": "Scope", "fi.v2": "Colombia", "fi.k3": "Type", "fi.v3": "Desk research based on public sources", "fi.k4": "Length", "fi.v4": "10 pages", "fi.k5": "Language", "fi.v5": "Spanish, with an English abstract", "fi.k6": "JEL", "fi.v6": "M15 · M41 · L86 · H25 · O33", "fi.k7": "Topics", "fi.v7": "E-invoicing · business analytics · customer profitability · price waterfall · SMEs", "s2.t": "Key findings", "gf0.t": "Nine out of ten companies are micro-enterprises", "gf0.s": "Companies in Colombia by size, % of the total. The 133,358 small and medium-sized ones are the natural market for paid analytics.", "gf0.n0": "Micro", "gf0.v0": "91.8%", "gf0.n1": "Small", "gf0.v1": "6.1%", "gf0.n2": "Medium", "gf0.v2": "1.6%", "gf0.n3": "Large", "gf0.v3": "0.5%", "gf0.f": "Source: Confecámaras – RUES; 2023 size distribution.", "gf1.t": "Where the mandate matured, credit won", "gf1.s": "The dominant model built on e-invoicing in each country.", "gf1.h0": "Country", "gf1.h1": "System", "gf1.h2": "Dominant model", "gf1.c00": "Mexico", "gf1.c01": "CFDI, 2014", "gf1.c02": "Credit and factoring", "gf1.c10": "Brazil", "gf1.c11": "NF-e", "gf1.c12": "ERP with credit origination", "gf1.c20": "Chile", "gf1.c21": "SII", "gf1.c22": "Factoring and management", "gf1.c30": "Colombia", "gf1.c31": "Since 2019", "gf1.c32": "Taking shape", "gf1.c40": "Spain", "gf1.c41": "Verifactu", "gf1.c42": "Early stage", "gf1.f": "Source: own work based on company websites and trade press.", "tg.h": "Verified fact", "tg.i": "Inference", "hz.t0": "The data exists at scale", "hz.d0": "DIAN receives more than 32 million electronic documents a day (December 2024 figure), in the UBL 2.1 standard and itemized line by line.", "hz.t1": "Price, quantity and value are mandatory", "hz.d1": "That makes price, customer-concentration and cash-cycle analysis feasible with the data as it comes.", "hz.t2": "Two structural limits", "hz.d2": "The POS equivalent document does not identify the buyer and invoices do not carry the seller's unit cost, so customer profitability in retail and true product margin are constrained.", "hz.t3": "A crowded, converging category", "hz.d3": "Accounting software, e-invoicing providers and AI-driven entrants are moving into the analytics layer. An outside entrant starts at a disadvantage against players that already hold the data and the customer relationship.", "hz.t4": "Credit, not analytics, is what scaled", "hz.d4": "In markets with equivalent mandates, such as Mexico and Brazil, analytics worked as an acquisition hook and revenue came from invoice-based lending and factoring.", "hz.nota": "Each label reflects how the report itself classifies the statement: a fact verified in a primary source, or an inference from the analysis.", "si.t": "What it means for a business", "im.t0": "Test willingness to pay before building", "im.d0": "There is no local evidence of willingness to pay for analytics alone, and international evidence suggests it is low. The first step is charging for a one-off diagnosis.", "im.t1": "Secure access to the data", "im.d1": "DIAN has already shut down download portals. An agreement with an authorized provider or a contracted integration is safer than a channel someone else can close.", "im.t2": "Measure quality with real files", "im.d2": "Product codes can follow in-house standards and some invoices have a single line. Before investing, measure files from three to five companies in the same industry.", "im.nota": "Inferences from the analysis, taken from the full report.", "s3.t": "How it was done", "me.0": "Desk research based on public sources: DIAN regulations and technical annexes, Confecámaras, DANE (national statistics office), Banco de la República (central bank), the websites of the companies cited and business press.", "me.1": "Every relevant statement is classified as a fact verified in a primary source, a figure reported by an interested party without independent audit, or an inference from the analysis. When a figure could not be found, it is reported as not found rather than estimated.", "me.2": "Main limitation: there was no fieldwork with companies and no inspection of real XML files. Conclusions about data quality are derived from the technical specification.", "me.3": "Traction figures for the companies cited come from their executives' public statements and have not been audited.", "sf.t": "Main sources", "fu.0": "DIAN · E-invoicing technical annex 1.9", "fu.1": "DIAN · Resolution 000165 of 2023", "fu.2": "DIAN · E-invoicing regulations", "fu.3": "La República (Dec 2024) · Electronic documents received by DIAN", "fu.4": "DANE · Consumer price index", "fu.5": "Confecámaras · Business creation report", "fu.nota": "The full bibliography is in the PDF.", "s4.t": "Update note and errata", "vg.e": "Erratum", "vg.a": "Update", "vg.c": "Clarification", "vg.intro": "The report's information cut-off is August 2026. Its most time-sensitive figures and regulations were reviewed in November 2026; this is what has changed or needs correcting. The PDF is published with its content unchanged.", "vg.h1": "Type", "vg.h2": "Detail", "vg.r0": "2026 minimum wage increase: the report states 22.7%. The correct figure is 23% (COP 1,750,905; Decree 0159 of 2026).", "vg.r1": "Central bank policy rate: 12.00% in the report; 12.25% since September 30, 2026.", "vg.r2": "Annual inflation: the report uses the June 2026 figure (6.14%); in October 2026 it was 6.30%.", "vg.r3": "Regulatory framework: the e-invoicing resolutions were consolidated into DIAN's Single Resolution 000227 of 2025. Technical annex 1.9 remains in force.", "vg.r4": "The PDF's “restricted-circulation working paper” notice belongs to the working version. The paper was published in November 2026.", "vg.fuentes": "Sources for this review: Decree 0159 of 2026 (Ministry of Labor), Banco de la República, DANE and 2026 DIAN rulings. Reviewed in November 2026.", "s5.t": "Full report", "inf.t": "Business analytics on Colombia's mandatory electronic invoicing data", "inf.p": "Full paper in Spanish: regulatory framework, market sizing, value chain and competitive landscape, international benchmarks, risks, scenarios and a technical uncertainty note. Includes an English abstract.", "inf.btn": "Download PDF in Spanish (10 pages, 56 KB)", "ft.serie": "Sector Research Papers", "ft.der": "All rights reserved", "ft.volver": "Back to portfolio"}};
 
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function setLang(l){const D=I18N[l]||I18N.es;document.documentElement.lang=l;
@@ -556,32 +524,20 @@ document.getElementById('langToggle').addEventListener('click',e=>{const b=e.tar
 if(store.get('jdc-theme')==='light'){document.body.classList.remove('theme-dark');document.getElementById('tema').textContent='🌙'}
 document.getElementById('tema').onclick=()=>{const d=document.body.classList.toggle('theme-dark');store.set('jdc-theme',d?'dark':'light');document.getElementById('tema').textContent=d?'☀':'🌙'};
 const nb=document.getElementById('navBurger'),nl=document.getElementById('navLinks');if(nb&&nl){nb.onclick=()=>{const o=nl.classList.toggle('open');nb.setAttribute('aria-expanded',o)};nl.addEventListener('click',e=>{if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
-const pr=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=('IntersectionObserver' in window&&!red)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'}):null;
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*70+'ms';io?io.observe(el):el.classList.add('visible')});
-if(!red)addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')},{passive:true});
-const cv=document.getElementById('bg'),cx=cv.getContext('2d');let P=[],W,H,M={x:-999,y:-999};
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
-rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY},{passive:true});
-function fr(){cx.clearRect(0,0,W,H);const c=getComputedStyle(document.body).getPropertyValue('--grad-a').trim()||'#8FA8FF';cx.fillStyle=c;cx.strokeStyle=c;
-for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dm=Math.hypot(p.x-M.x,p.y-M.y);cx.globalAlpha=dm<140?.6:.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill()}
-for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
-if(!red)requestAnimationFrame(fr)}fr();
+
 
 </script>
 <script id="jdc-nav">
-/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+/* JDC navegación v1.6 · textos ES/EN de la estructura, enlaces entre páginas, título de sección fijo y sección activa */
 (function(){var D=document,B=D.body,H=D.documentElement;
 function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
 /* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
 function textos(){var l=lang();
-/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
-D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
-var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
-t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
-a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+/* Enlaces a otros sitios (target=_blank): aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.sr-ext'))return;
+var t=D.createElement('span');t.className='sr-only sr-ext';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(t);a.rel='noopener noreferrer'});
 D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
 var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
@@ -593,9 +549,11 @@ if(c)history.replaceState(history.state,'',u)}catch(e){}}
 function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
 try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
-/* Brillo de la tarjeta: sigue al cursor */
-D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
-p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Título de sección: al quedar fijo bajo la barra toma la clase «fija», que lo achica */
+(function(){var H=[].slice.call(D.querySelectorAll('.sec-head')),q=0;if(!H.length)return;
+function mira(){q=0;H.map(function(e){var r=e.getBoundingClientRect();return r.top<=parseFloat(getComputedStyle(e).top)+1&&r.bottom>0&&e.parentNode.getBoundingClientRect().top<r.top-1}).forEach(function(v,i){H[i].classList.toggle('fija',v)})}
+function pide(){if(!q)q=requestAnimationFrame(mira)}
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira()})();
 /* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
 var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
 addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
